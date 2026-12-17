@@ -36,7 +36,7 @@
             font-weight: 900;
             font-style: italic;
             text-transform: uppercase;
-            letter-spacing: -0.05em;
+            word-spacing: 0.08em;
         }
 
         .bg-mesh {
@@ -260,43 +260,6 @@
     <script src="dark-mode.js"></script>
 </head>
 <body class="bg-[#08070b] text-white min-h-screen">
-  <!-- Preloader Overlay -->
-  <div id="preloader">
-      <img src="assets/Elevated_preloader.GIF" class="h-32 md:h-48 w-auto mb-8" alt="Elevated Wraps Loading...">
-      <div class="w-48 h-[1px] bg-white/10 relative overflow-hidden">
-          <div class="absolute inset-0 bg-purple-500 animate-[loading_2s_ease-in-out_infinite]"></div>
-      </div>
-  </div>
-  <style>
-    @keyframes loading {
-      0% { transform: translateX(-100%); }
-      50% { transform: translateX(100%); }
-      100% { transform: translateX(100%); }
-    }
-    #preloader {
-      position: fixed;
-      inset: 0;
-      background: #08070b;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
-    }
-    #preloader.hidden {
-      opacity: 0;
-      visibility: hidden;
-    }
-  </style>
-  <script>
-    window.addEventListener('load', () => {
-      const preloader = document.getElementById('preloader');
-      setTimeout(() => {
-        preloader.classList.add('hidden');
-      }, 1000);
-    });
-  </script>
   <div id="navbar-container"></div>
   <main class="min-h-screen">
     <div class="text-white min-h-screen pt-24 md:pt-48 pb-20 md:pb-32 relative overflow-hidden" style="background: #08070b; clip-path: inset(0);">
@@ -311,10 +274,10 @@
       <div class="max-w-screen-2xl mx-auto px-4 md:px-12 relative z-10">
 
         <!-- HERO CTA -->
-        <section class="neu-card py-12 md:py-32 px-6 md:px-24 mb-12 md:mb-32 relative overflow-hidden" style="opacity: 1; transform: none;">
+        <section class="neu-card max-w-5xl mx-auto py-12 md:py-32 px-6 md:px-24 mb-12 md:mb-32 relative overflow-hidden" style="opacity: 1; transform: none;">
           <div class="absolute top-0 right-0 w-[400px] h-[400px] bg-purple-500/5 blur-[150px] rounded-full pointer-events-none"></div>
           <div class="flex flex-col items-center text-center relative z-10 gap-8 md:gap-14">
-            <h2 class="porsche-font text-3xl md:text-[7rem] leading-[0.9] tracking-tighter italic text-white">Let's Bring Your <br><span class="text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.2)]">Vision</span> <span class="text-purple-400">to Life</span></h2>
+            <h2 class="porsche-font text-3xl md:text-[7rem] leading-[1.1] tracking-normal italic text-white">Let's <span class="text-purple-400">Bring</span> Your <br><span class="text-purple-400">Vision</span> to <span class="text-purple-400">Life</span></h2>
             <a href="tel:2102014999" class="btn-solid inline-block uppercase tracking-[0.4em] md:tracking-[0.5em] text-[9px] md:text-[12px] font-black px-10 md:px-20 py-5 md:py-8 rounded-full shadow-2xl transition-all duration-500 w-full sm:w-auto text-center">Call Direct Line</a>
           </div>
         </section>
@@ -328,7 +291,7 @@
               <!-- Header -->
               <div class="flex flex-col items-center text-center mb-10 md:mb-16">
                 <img src="assets/logo.png" alt="Elevated Auto Wraps logo" loading="lazy" decoding="async" class="w-20 md:w-28 mb-6 md:mb-8">
-                <h1 class="porsche-font text-2xl md:text-5xl text-white mb-3 md:mb-4 italic leading-none uppercase tracking-tight">Let's <span class="text-purple-400">work together</span></h1>
+                <h1 class="porsche-font text-2xl md:text-5xl text-white mb-3 md:mb-4 italic leading-tight uppercase tracking-normal">Let's <span class="text-purple-400">work</span> together</h1>
                 <p class="text-sm md:text-base text-zinc-400 max-w-md leading-relaxed">Ready to elevate your vehicle? Complete the intake below and our specialists will reach out shortly.</p>
               </div>
 

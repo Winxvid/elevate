@@ -428,6 +428,7 @@
 [data-theme="light"] section:has([data-us-project]) .text-white\/40  { color: rgba(255, 255, 255, 0.40) !important; }
 [data-theme="light"] section:has([data-us-project]) .text-white\/50  { color: rgba(255, 255, 255, 0.50) !important; }
 [data-theme="light"] section:has([data-us-project]) .text-purple-300 { color: #c084fc !important; }
+[data-theme="light"] section:has([data-us-project]) .text-purple-400 { color: #c084fc !important; }
 [data-theme="light"] section:has([data-us-project]) .btn-solid       { color: #a855f7 !important; }
 
 /* Package cards (Full Front / Track Pack / Full Body) —
@@ -577,6 +578,7 @@
    Title (z-20 over photo) and description pill need white text. */
 [data-theme="light"] .three-d-card .text-white       { color: white !important; }
 [data-theme="light"] .three-d-card .text-white\/80   { color: rgba(255, 255, 255, 0.80) !important; }
+[data-theme="light"] .three-d-card .text-purple-400  { color: #c084fc !important; }
 [data-theme="light"] .three-d-card .text-zinc-200    { color: rgba(255, 255, 255, 0.88) !important; }
 [data-theme="light"] .three-d-card .border-white\/10 { border-color: rgba(255, 255, 255, 0.10) !important; }
 
@@ -590,6 +592,7 @@
 /* Gallery card text — white over their own dark photo scrims */
 [data-theme="light"] .gallery-card .text-white      { color: white !important; }
 [data-theme="light"] .gallery-card .text-white\/80  { color: rgba(255, 255, 255, 0.80) !important; }
+[data-theme="light"] .gallery-card .text-purple-400 { color: #c084fc !important; }
 [data-theme="light"] .gallery-card .card-label      { color: #a855f7 !important; }
 
 /* Modal — full-screen photo with dark overlay */
@@ -613,4 +616,11 @@ input, select, textarea {
     color 0.35s ease,
     border-color 0.35s ease,
     box-shadow 0.35s ease !important;
+}
+
+/* Keep titles readable without changing the quote form's section labels. */
+:is(h1, h2, h3, h4):not(.sr-only):not(form *) {
+  letter-spacing: normal;
+  word-spacing: 0.08em;
+  line-height: 1.1;
 }

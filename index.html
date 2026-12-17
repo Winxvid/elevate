@@ -314,7 +314,7 @@
       <div class="hero-content opacity-0 relative z-20 text-center px-4 w-full max-w-[1600px] mx-auto pt-24">
         <h1 class="porsche-font text-[clamp(2.5rem,14vw,8.5rem)] leading-[0.75] text-white tracking-[-0.05em]">
           <span class="block mb-2 md:mb-4 drop-shadow-[0_10px_40px_rgba(0,0,0,1)]">ELEVATED</span>
-          <span class="text-white drop-shadow-[0_0_60px_rgba(168,85,247,0.5)] italic">AUTO <span class="text-purple-400">WRAPS.</span></span>
+          <span class="drop-shadow-[0_0_60px_rgba(168,85,247,0.5)] italic"><span class="text-purple-400">AUTO</span> WRAPS.</span>
         </h1>
         <div class="flex flex-col gap-4 mt-10 md:mt-16 mb-12 md:mb-20 text-white uppercase font-bold tracking-widest">
 
@@ -330,7 +330,7 @@
   <!-- Inserted Image After Hero Section -->
   <div class="w-full flex flex-col md:flex-row justify-center items-center py-12 gap-12 md:gap-20 max-w-6xl mx-auto parallax-section" data-speed="0.7">
     <div class="md:w-1/2 w-full flex flex-col justify-center items-start px-4 md:px-0">
-      <h2 class="porsche-font text-[clamp(2rem,5vw,3.6rem)] text-purple-500 leading-tight mb-6 text-reveal" id="elevate-text">ELEVATE YOUR VEHICLE</h2>
+      <h2 class="porsche-font text-[clamp(2rem,5vw,3.6rem)] text-white leading-tight mb-6 text-reveal" id="elevate-text">ELEVATE YOUR VEHICLE</h2>
       <p class="text-white text-lg md:text-xl font-medium leading-relaxed mb-4 text-reveal">Elevated Auto Wraps is San Antonio's premier studio for <span class="encrypted-inline">Vehicle Customization and Auto Styling</span>.</p>
       <p class="text-zinc-300 text-base md:text-lg leading-loose text-reveal">With a foundation built on a passion for cars, our specialists have evolved into <span class="encrypted-inline">artisans of automotive aesthetics</span>, with a commitment to mastering the art of film installation and custom wraps, and an <span class="encrypted-inline">unyielding dedication to enhancing every vehicle</span> we touch and elevate.</p>
     </div>
@@ -388,12 +388,12 @@
           <!-- Main Headline — staggered reveal -->
           <div class="parallax-float space-y-2" data-speed="0.8">
             <h2 class="porsche-font text-[clamp(2.2rem,8vw,7rem)] leading-[0.85] text-white tracking-tighter opacity-0 translate-y-12" id="cta-headline-1">
-              WE FOCUS ON
+              WE <span class="text-purple-400">FOCUS</span> ON
             </h2>
             <h2 class="porsche-font text-[clamp(2.2rem,8vw,7rem)] leading-[0.85] text-purple-500 tracking-tighter opacity-0 translate-y-12" id="cta-headline-2">
               HIGH-QUALITY
             </h2>
-            <h2 class="porsche-font text-[clamp(2.2rem,8vw,7rem)] leading-[0.85] text-white/50 tracking-tighter opacity-0 translate-y-12" id="cta-headline-3">
+            <h2 class="porsche-font text-[clamp(2.2rem,8vw,7rem)] leading-[0.85] text-white tracking-tighter opacity-0 translate-y-12" id="cta-headline-3">
               RESULTS.
             </h2>
           </div>
@@ -778,6 +778,9 @@
             const wordSpan = document.createElement('span');
             wordSpan.textContent = part;
             wordSpan.classList.add('word');
+            if (element.id === 'elevate-text' && parts.filter(p => p.trim() !== '').indexOf(part) % 2 === 1) {
+              wordSpan.classList.add('text-purple-400');
+            }
             
             // Count only words for animation delay (not spaces)
             const wordCount = parts.filter(p => p.trim() !== '').indexOf(part);

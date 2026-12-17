@@ -175,14 +175,14 @@
   <div class="pb-32 md:pb-48 pt-16 md:pt-32">
           <style>
             @keyframes pulse-purple {
-              0%, 100% { color: #a1a1aa; text-shadow: 0 0 0 #c084fc, 0 0 0 #c084fc; }
-              50% { color: #a1a1aa; text-shadow: 0 0 16px #c084fc, 0 0 32px #c084fc; }
+              0%, 100% { text-shadow: 0 0 0 #c084fc, 0 0 0 #c084fc; }
+              50% { text-shadow: 0 0 16px #c084fc, 0 0 32px #c084fc; }
             }
-            .pulse-purple {
+            .purple-title-glow {
               animation: pulse-purple 1.8s infinite;
             }
           </style>
-          <h1 class="porsche-font text-5xl md:text-[8rem] text-white mb-8 md:mb-10 leading-[0.95] tracking-tighter italic">PAINT<br><span class="text-white/40 pulse-purple">PROTECTION FILM</span></h1>
+          <h1 class="porsche-font text-[clamp(2rem,10vw,8rem)] text-white mb-8 md:mb-10 leading-[0.95] tracking-tighter italic">PAINT<br><span class="text-purple-400 purple-title-glow">PROTECTION</span> FILM</h1>
           <div class="flex flex-col gap-4 mt-10 md:mt-16 mb-12 md:mb-20 text-white uppercase font-bold tracking-widest">
             <span class="text-purple-300 text-[10px] md:text-sm tracking-[0.5em] md:tracking-[0.8em] font-black drop-shadow-2xl">Invisible Shield. Ultimate Defense.</span>
             <span class="text-[11px] md:text-lg tracking-[0.3em] md:tracking-[0.5em] opacity-80 font-medium px-4 max-w-2xl mx-auto italic leading-relaxed">Preserve your vehicle's finish with high-grade, self-healing polyurethane film.</span>
@@ -209,7 +209,7 @@
               transition: color 0.3s cubic-bezier(0.4,0,0.2,1);
             }
           </style>
-          <h1 class="defense-title porsche-font text-5xl md:text-[9rem] text-white mb-12 md:mb-16 leading-[0.85] tracking-tighter italic" style="opacity: 1; transform: none;">Paint <br><span class="defense-protection text-white/40">Protection.</span></h1>
+          <h1 class="defense-title porsche-font text-[clamp(2rem,10vw,9rem)] text-white mb-12 md:mb-16 leading-[0.85] tracking-tighter italic" style="opacity: 1; transform: none;">Paint <br><span class="defense-protection text-purple-400">Protection.</span></h1>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-20 mb-24 md:mb-40 items-center">
             <div class="space-y-8 md:space-y-12" style="opacity: 1; transform: none;">
               <p class="text-zinc-400 text-lg md:text-2xl font-light leading-relaxed italic border-l-2 border-purple-500/20 pl-6 md:pl-8">Our Paint Protection Film (PPF) is an invisible shield designed to preserve your vehicle's factory finish. Using high-grade polyurethane, we create a barrier that self-heals from swirl marks and resists impact from road debris.</p>
@@ -218,7 +218,7 @@
                   <div class="text-purple-500 mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-700">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield w-5 h-5 md:w-6 h-6" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
                   </div>
-                  <h4 class="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white mb-2 md:mb-3">Impact Resistance</h4>
+                  <h4 class="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white mb-2 md:mb-3">Impact <span class="text-purple-400">Resistance</span></h4>
                   <p class="text-zinc-500 text-xs md:text-sm italic font-light leading-relaxed">Stops rock chips in their tracks.</p>
                 </div>
                 <div class="p-6 md:p-8 bg-zinc-950/50 border border-white/5 rounded-[1.5rem] md:rounded-[2rem] hover:border-purple-500/30 transition-all duration-500 group backdrop-blur-md" style="opacity: 1; transform: none;">
@@ -232,14 +232,14 @@
                   <div class="text-purple-500 mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-700">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles w-5 h-5 md:w-6 h-6" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
                   </div>
-                  <h4 class="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white mb-2 md:mb-3">Optic Clarity</h4>
+                  <h4 class="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white mb-2 md:mb-3">Optic <span class="text-purple-400">Clarity</span></h4>
                   <p class="text-zinc-500 text-xs md:text-sm italic font-light leading-relaxed">Virtually invisible high-gloss finish.</p>
                 </div>
                 <div class="p-6 md:p-8 bg-zinc-950/50 border border-white/5 rounded-[1.5rem] md:rounded-[2rem] hover:border-purple-500/30 transition-all duration-500 group backdrop-blur-md" style="opacity: 1; transform: none;">
                   <div class="text-purple-500 mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-700">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box w-5 h-5 md:w-6 h-6" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
                   </div>
-                  <h4 class="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white mb-2 md:mb-3">Edge Wrap</h4>
+                  <h4 class="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white mb-2 md:mb-3">Edge <span class="text-purple-400">Wrap</span></h4>
                   <p class="text-zinc-500 text-xs md:text-sm italic font-light leading-relaxed">Seamless installs with tucked edges.</p>
                 </div>
               </div>
@@ -272,7 +272,7 @@
             <!-- Left Column: Title & Intro -->
             <div class="lg:sticky lg:top-32 h-fit">
               <h2 class="font-sans text-5xl md:text-[5rem] font-bold mb-8 uppercase leading-[0.95] text-white tracking-tight">
-                BENEFITS OF <br>
+                BENEFITS <span class="text-purple-400">OF</span> <br>
                 PPF.
               </h2>
               <p class="text-zinc-300 text-lg md:text-xl font-normal leading-relaxed max-w-sm">
@@ -455,7 +455,7 @@
           </div>
           <!-- Right: Package Details -->
           <div class="flex flex-col justify-center p-8 md:p-16">
-            <h2 class="porsche-font text-4xl md:text-6xl font-black text-purple-500 mb-6">FULL FRONT</h2>
+            <h2 class="porsche-font text-4xl lg:text-6xl font-black text-white mb-6">FULL <span class="text-purple-400">FRONT</span></h2>
             <p class="text-zinc-400 text-base md:text-lg font-light italic mb-8 md:mb-12 leading-relaxed opacity-80">Our essential protection package covering the most vulnerable impact zones. Ideal for daily drivers looking to prevent front-end pitting.</p>
             <ul class="space-y-4 mb-8">
               <li class="flex items-center gap-3 text-xs md:text-base text-purple-500 font-black uppercase tracking-[0.3em] italic">
@@ -491,7 +491,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12 rounded-[2.5rem] md:rounded-[4rem] overflow-hidden bg-zinc-950/80 backdrop-blur-xl shadow-2xl">
           <!-- Left: Package Details -->
           <div class="flex flex-col justify-center p-8 md:p-16">
-            <h2 class="porsche-font text-4xl md:text-6xl font-black text-purple-500 mb-6">TRACK PACK</h2>
+            <h2 class="porsche-font text-4xl lg:text-6xl font-black text-white mb-6">TRACK <span class="text-purple-400">PACK</span></h2>
             <p class="text-zinc-400 text-base md:text-lg font-light italic mb-8 md:mb-12 leading-relaxed opacity-80">Engineered for high-speed performance. Protects critical high-impact areas exposed during spirited driving and track sessions.</p>
             <ul class="space-y-4 mb-8">
               <li class="flex items-center gap-3 text-xs md:text-base text-purple-500 font-black uppercase tracking-[0.3em] italic">
@@ -545,7 +545,7 @@
           </div>
           <!-- Right: Package Details -->
           <div class="flex flex-col justify-center p-8 md:p-16">
-            <h2 class="porsche-font text-4xl md:text-6xl font-black text-purple-500 mb-6">FULL BODY</h2>
+            <h2 class="porsche-font text-4xl lg:text-6xl font-black text-white mb-6">FULL <span class="text-purple-400">BODY</span></h2>
             <p class="text-zinc-400 text-base md:text-lg font-light italic mb-8 md:mb-12 leading-relaxed opacity-80">Complete surface coverage for the ultimate peace of mind. Every painted panel is protected, ensuring long-term resale value.</p>
             <ul class="space-y-4 mb-8">
               <li class="flex items-center gap-3 text-xs md:text-base text-purple-500 font-black uppercase tracking-[0.3em] italic">
@@ -580,7 +580,7 @@
       <div class="absolute inset-0 pointer-events-none overflow-hidden">
         <div class="ken-burns w-full h-full bg-cover bg-center opacity-30 scale-110" style="background-image: url('https://images.squarespace-cdn.com/content/v1/67053ead069230112a5e9280/28f3a1f3-e1ef-48c0-8b23-8d90755714c7/IMG_8301.jpg?format=1500w');"></div>
       </div>
-      <h3 class="porsche-font text-3xl md:text-6xl text-white mb-8 md:mb-10 italic">Ready to <span class="text-purple-500">Elevate?</span></h3>
+      <h3 class="porsche-font text-3xl md:text-6xl text-white mb-8 md:mb-10 italic">Ready <span class="text-purple-400">to</span> Elevate?</h3>
       <a class="btn-solid py-5 md:py-6 px-12 md:px-16 text-[9px] md:text-[10px] rounded-full uppercase tracking-[0.5em] font-black shadow-2xl w-full sm:w-auto text-center" href="quote.html" data-discover="true">Schedule a Consult</a>
     </section>
       <!-- Front End Package Section -->

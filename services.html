@@ -349,19 +349,15 @@
           font-weight: 900;
           font-style: italic;
           text-transform: uppercase;
-          letter-spacing: -0.03em;
-          line-height: 0.85;
-          background: linear-gradient(135deg, #ffffff 0%, #a855f7 50%, #e9d5ff 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
+          letter-spacing: normal;
+          word-spacing: 0.08em;
+          line-height: 1.1;
         }
         #title-zoom-fallback .fallback-line:first-child {
           font-size: clamp(2.5rem, 12vw, 5rem);
         }
         #title-zoom-fallback .fallback-line:last-child {
           font-size: clamp(2rem, 10vw, 4rem);
-          opacity: 0.7;
         }
 
         /* Mobile: reduce scroll height since animation is lighter */
@@ -381,8 +377,8 @@
           </div>
           <!-- Mobile: Lightweight CSS fallback title -->
           <div id="title-zoom-fallback" style="transform: scale(0.5); opacity: 0;">
-            <span class="fallback-line">WHAT WE</span>
-            <span class="fallback-line">OFFER</span>
+            <span class="fallback-line text-white">WHAT <span class="text-purple-400">WE</span></span>
+            <span class="fallback-line text-white">OFFER</span>
           </div>
         </div>
       </div>
@@ -517,6 +513,9 @@
 
           .gallery-card .card-name { font-size: 1.5rem; line-height: 1; }
           @media (min-width: 768px) { .gallery-card .card-name { font-size: 1.75rem; } }
+          @media (min-width: 1024px) and (max-width: 1359px) {
+            .gallery-card .card-name { font-size: clamp(1rem, 1.55vw, 1.25rem); }
+          }
 
           .card-plus {
             position: absolute; bottom: 1.25rem; right: 1.25rem;
@@ -712,7 +711,7 @@
               <div class="card-scrim"></div>
               <div class="card-content">
                 <div class="card-label">Preserve &amp; Protect</div>
-                <h3 class="card-name porsche-font text-white italic leading-none drop-shadow-lg">Paint Protection Film</h3>
+                <h3 class="card-name porsche-font text-white italic leading-none drop-shadow-lg">Paint <span class="text-purple-400">Protection</span> Film</h3>
               </div>
               <button class="card-plus" aria-label="View Paint Protection Film details">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -724,7 +723,7 @@
               <div class="card-scrim"></div>
               <div class="card-content">
                 <div class="card-label">Transform &amp; Express</div>
-                <h3 class="card-name porsche-font text-white italic leading-none drop-shadow-lg">Vinyl Wraps</h3>
+                <h3 class="card-name porsche-font text-white italic leading-none drop-shadow-lg">Vinyl <span class="text-purple-400">Wraps</span></h3>
               </div>
               <button class="card-plus" aria-label="View Vinyl Wraps details">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -736,7 +735,7 @@
               <div class="card-scrim"></div>
               <div class="card-content">
                 <div class="card-label">Style &amp; Comfort</div>
-                <h3 class="card-name porsche-font text-white italic leading-none drop-shadow-lg">Window Tint</h3>
+                <h3 class="card-name porsche-font text-white italic leading-none drop-shadow-lg">Window <span class="text-purple-400">Tint</span></h3>
               </div>
               <button class="card-plus" aria-label="View Window Tint details">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -748,7 +747,7 @@
               <div class="card-scrim"></div>
               <div class="card-content">
                 <div class="card-label">Refresh &amp; Restore</div>
-                <h3 class="card-name porsche-font text-white italic leading-none drop-shadow-lg">Auto Detail</h3>
+                <h3 class="card-name porsche-font text-white italic leading-none drop-shadow-lg">Auto <span class="text-purple-400">Detail</span></h3>
               </div>
               <button class="card-plus" aria-label="View Auto Detail details">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -1159,9 +1158,10 @@
        */
       function populateTitle(text) {
         modalTitle.innerHTML = '';
-        text.split(/\s+/).forEach(word => {
+        text.split(/\s+/).forEach((word, index) => {
           const span = document.createElement('span');
           span.className = 'modal-title-word';
+          if (index % 2 === 1) span.classList.add('text-purple-400');
           span.textContent = word;
           modalTitle.appendChild(span);
         });
