@@ -181,6 +181,12 @@
             .purple-title-glow {
               animation: pulse-purple 1.8s infinite;
             }
+            #ppf-accordion .accordion-toggle:hover .accordion-title { color: #c084fc !important; }
+            [data-theme="light"] #ppf-accordion .accordion-toggle:hover .accordion-title { color: #7c3aed !important; }
+            #ppf-accordion .accordion-item.is-open .accordion-title,
+            #ppf-accordion .accordion-item.is-open .accordion-inner { color: #c084fc !important; }
+            [data-theme="light"] #ppf-accordion .accordion-item.is-open .accordion-title,
+            [data-theme="light"] #ppf-accordion .accordion-item.is-open .accordion-inner { color: #7c3aed !important; }
           </style>
           <h1 class="porsche-font text-[clamp(2rem,10vw,8rem)] text-white mb-8 md:mb-10 leading-[0.95] tracking-tighter italic">PAINT<br><span class="text-purple-400 purple-title-glow">PROTECTION</span> FILM</h1>
           <div class="flex flex-col gap-4 mt-10 md:mt-16 mb-12 md:mb-20 text-white uppercase font-bold tracking-widest">
@@ -284,9 +290,9 @@
             <div id="ppf-accordion" class="space-y-0 border-t border-white/10">
               
               <!-- Item 1 -->
-              <div class="accordion-item border-b border-zinc-800 transition-colors duration-300 hover:bg-white/5 group">
-                <button class="accordion-toggle w-full flex items-center justify-between py-5 md:py-6 text-left focus:outline-none" data-index="0">
-                  <span class="text-lg md:text-xl font-medium tracking-normal text-white group-hover:text-purple-400 transition-colors">Rock Chip Defense</span>
+              <div class="accordion-item border-b border-zinc-800">
+                <button class="accordion-toggle group/toggle w-full flex items-center justify-between py-5 md:py-6 text-left focus:outline-none" data-index="0">
+                  <span class="accordion-title text-lg md:text-xl font-medium tracking-normal text-white group-hover/toggle:text-purple-400 transition-colors">Rock Chip Defense</span>
                   <span class="icon transition-transform duration-300 text-white relative w-5 h-5 flex items-center justify-center">
                     <span class="absolute w-full h-[1.5px] bg-current transform transition-transform duration-300 rotate-0"></span> <!-- Horizontal -->
                     <span class="absolute w-full h-[1.5px] bg-current transform transition-transform duration-300 rotate-90 icon-v-bar"></span> <!-- Vertical -->
@@ -302,9 +308,9 @@
               </div>
 
               <!-- Item 2 -->
-              <div class="accordion-item border-b border-zinc-800 transition-colors duration-300 hover:bg-white/5 group">
-                <button class="accordion-toggle w-full flex items-center justify-between py-5 md:py-6 text-left focus:outline-none" data-index="1">
-                  <span class="text-lg md:text-xl font-medium tracking-normal text-white group-hover:text-purple-400 transition-colors">Self-Healing Technology</span>
+              <div class="accordion-item border-b border-zinc-800">
+                <button class="accordion-toggle group/toggle w-full flex items-center justify-between py-5 md:py-6 text-left focus:outline-none" data-index="1">
+                  <span class="accordion-title text-lg md:text-xl font-medium tracking-normal text-white group-hover/toggle:text-purple-400 transition-colors">Self-Healing Technology</span>
                    <span class="icon transition-transform duration-300 text-white relative w-5 h-5 flex items-center justify-center">
                     <span class="absolute w-full h-[1.5px] bg-current transform transition-transform duration-300 rotate-0"></span>
                     <span class="absolute w-full h-[1.5px] bg-current transform transition-transform duration-300 rotate-90 icon-v-bar"></span>
@@ -320,9 +326,9 @@
               </div>
 
               <!-- Item 3 -->
-              <div class="accordion-item border-b border-zinc-800 transition-colors duration-300 hover:bg-white/5 group">
-                <button class="accordion-toggle w-full flex items-center justify-between py-5 md:py-6 text-left focus:outline-none" data-index="2">
-                  <span class="text-lg md:text-xl font-medium tracking-normal text-white group-hover:text-purple-400 transition-colors">Hydrophobic Properties</span>
+              <div class="accordion-item border-b border-zinc-800">
+                <button class="accordion-toggle group/toggle w-full flex items-center justify-between py-5 md:py-6 text-left focus:outline-none" data-index="2">
+                  <span class="accordion-title text-lg md:text-xl font-medium tracking-normal text-white group-hover/toggle:text-purple-400 transition-colors">Hydrophobic Properties</span>
                    <span class="icon transition-transform duration-300 text-white relative w-5 h-5 flex items-center justify-center">
                     <span class="absolute w-full h-[1.5px] bg-current transform transition-transform duration-300 rotate-0"></span>
                     <span class="absolute w-full h-[1.5px] bg-current transform transition-transform duration-300 rotate-90 icon-v-bar"></span>
@@ -338,9 +344,9 @@
               </div>
 
               <!-- Item 4 -->
-              <div class="accordion-item border-b border-zinc-800 transition-colors duration-300 hover:bg-white/5 group">
-                <button class="accordion-toggle w-full flex items-center justify-between py-5 md:py-6 text-left focus:outline-none" data-index="3">
-                  <span class="text-lg md:text-xl font-medium tracking-normal text-white group-hover:text-purple-400 transition-colors">Stain & Chemical Resistance</span>
+              <div class="accordion-item border-b border-zinc-800">
+                <button class="accordion-toggle group/toggle w-full flex items-center justify-between py-5 md:py-6 text-left focus:outline-none" data-index="3">
+                  <span class="accordion-title text-lg md:text-xl font-medium tracking-normal text-white group-hover/toggle:text-purple-400 transition-colors">Stain & Chemical Resistance</span>
                    <span class="icon transition-transform duration-300 text-white relative w-5 h-5 flex items-center justify-center">
                     <span class="absolute w-full h-[1.5px] bg-current transform transition-transform duration-300 rotate-0"></span>
                     <span class="absolute w-full h-[1.5px] bg-current transform transition-transform duration-300 rotate-90 icon-v-bar"></span>
@@ -356,9 +362,9 @@
               </div>
 
               <!-- Item 5 -->
-              <div class="accordion-item border-b border-zinc-800 transition-colors duration-300 hover:bg-white/5 group">
-                <button class="accordion-toggle w-full flex items-center justify-between py-5 md:py-6 text-left focus:outline-none" data-index="4">
-                  <span class="text-lg md:text-xl font-medium tracking-normal text-white group-hover:text-purple-400 transition-colors">UV Protection</span>
+              <div class="accordion-item border-b border-zinc-800">
+                <button class="accordion-toggle group/toggle w-full flex items-center justify-between py-5 md:py-6 text-left focus:outline-none" data-index="4">
+                  <span class="accordion-title text-lg md:text-xl font-medium tracking-normal text-white group-hover/toggle:text-purple-400 transition-colors">UV Protection</span>
                    <span class="icon transition-transform duration-300 text-white relative w-5 h-5 flex items-center justify-center">
                     <span class="absolute w-full h-[1.5px] bg-current transform transition-transform duration-300 rotate-0"></span>
                     <span class="absolute w-full h-[1.5px] bg-current transform transition-transform duration-300 rotate-90 icon-v-bar"></span>
@@ -374,9 +380,9 @@
               </div>
 
                <!-- Item 6 -->
-              <div class="accordion-item border-b border-zinc-800 transition-colors duration-300 hover:bg-white/5 group">
-                <button class="accordion-toggle w-full flex items-center justify-between py-5 md:py-6 text-left focus:outline-none" data-index="5">
-                  <span class="text-lg md:text-xl font-medium tracking-normal text-white group-hover:text-purple-400 transition-colors">Resale Value</span>
+              <div class="accordion-item border-b border-zinc-800">
+                <button class="accordion-toggle group/toggle w-full flex items-center justify-between py-5 md:py-6 text-left focus:outline-none" data-index="5">
+                  <span class="accordion-title text-lg md:text-xl font-medium tracking-normal text-white group-hover/toggle:text-purple-400 transition-colors">Resale Value</span>
                    <span class="icon transition-transform duration-300 text-white relative w-5 h-5 flex items-center justify-center">
                     <span class="absolute w-full h-[1.5px] bg-current transform transition-transform duration-300 rotate-0"></span>
                     <span class="absolute w-full h-[1.5px] bg-current transform transition-transform duration-300 rotate-90 icon-v-bar"></span>
@@ -417,6 +423,7 @@
                      otherItem.querySelector('.accordion-inner').classList.remove('opacity-100');
                      otherItem.querySelector('.accordion-inner').classList.add('opacity-0');
                      otherItem.querySelector('.icon-v-bar').style.transform = 'rotate(90deg)';
+                     otherItem.classList.remove('is-open');
                    }
                  });
 
@@ -427,12 +434,14 @@
                    inner.classList.remove('opacity-100');
                    inner.classList.add('opacity-0');
                    vBar.style.transform = 'rotate(90deg)';
+                   item.classList.remove('is-open');
                  } else {
                    content.classList.remove('grid-rows-[0fr]');
                    content.classList.add('grid-rows-[1fr]');
                    inner.classList.remove('opacity-0');
                    inner.classList.add('opacity-100');
                    vBar.style.transform = 'rotate(0deg)';
+                   item.classList.add('is-open');
                  }
                });
              });
