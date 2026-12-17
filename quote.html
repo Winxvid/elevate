@@ -299,7 +299,9 @@
   </script>
   <div id="navbar-container"></div>
   <main class="min-h-screen">
-    <div class="text-white min-h-screen pt-24 md:pt-48 pb-20 md:pb-32 relative overflow-hidden" style="background: url('assets/Quote_Background.png') center center / cover no-repeat scroll #08070b;">
+    <div class="text-white min-h-screen pt-24 md:pt-48 pb-20 md:pb-32 relative overflow-hidden" style="background: #08070b; clip-path: inset(0);">
+      <!-- Fixed background: stays still while content scrolls, clipped to this section so it ends at the footer -->
+      <div class="fixed inset-0 pointer-events-none" style="background: url('assets/Quote_Background.png') center center / cover no-repeat;"></div>
       <!-- Optimized overlay for performance -->
       <div class="absolute inset-0 bg-black/40 pointer-events-none"></div>
       <div class="absolute inset-0 bg-mesh opacity-20 pointer-events-none"></div>
