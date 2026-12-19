@@ -27,7 +27,6 @@
       height: 1.22em;
       line-height: 1.22em;
       overflow: hidden;
-      /* Room for italic side-bearings without looking loosely tracked */
       padding: 0.04em 0.14em 0.1em 0.05em;
       margin: -0.04em -0.06em -0.1em -0.02em;
       vertical-align: baseline;
@@ -69,7 +68,6 @@
       <a href="index.html" aria-label="Elevated Auto Wraps home"><img alt="Elevated Wraps" class="h-14 md:h-28 w-auto object-contain relative z-10 drop-shadow-[0_0_20px_rgba(255,255,255,0.1)]" src="assets/logo.png" decoding="async"></a>
     </div>
     <div class="flex-1 flex justify-end">
-      <!-- Desktop Navigation (Hidden, replaced by hamburger) -->
       <div class="hidden z-[110] relative items-center gap-6 group bg-white/5 p-4 px-8 rounded-full border border-white/10 hover:border-white/30 transition-all shadow-xl">
         <a href="index.html" class="text-white mx-2 text-sm font-medium tracking-wide hover:text-purple-400 transition-colors">Home</a>
         <a href="about.html" class="text-white mx-2 text-sm font-medium tracking-wide hover:text-purple-400 transition-colors">About</a>
@@ -79,13 +77,11 @@
         <a href="quote.html" class="text-white mx-2 text-sm font-medium tracking-wide hover:text-purple-400 transition-colors">Quote</a>
       </div>
 
-      <!-- Dark Mode Toggle -->
       <button id="fluid-dark-toggle" type="button" class="fluid-dark-toggle mr-3" aria-label="Switch to light mode" title="Toggle theme">
         <span class="toggle-icon moon" aria-hidden="true">☾</span>
         <span class="toggle-icon sun" aria-hidden="true">☀</span>
       </button>
 
-      <!-- Hamburger Button (Visible on all screens) -->
       <button id="mobile-menu-btn" type="button" class="group z-[10000] relative p-2 text-white focus:outline-none" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
         <div class="w-8 h-8 flex flex-col items-end justify-center gap-1.5" aria-hidden="true">
           <div class="w-8 h-0.5 bg-white group-hover:bg-purple-400 transition-all duration-300 origin-right shadow-sm border border-transparent"></div>
@@ -103,15 +99,13 @@
   </div>
 </nav>
 
-<!-- Full Screen Navigation Overlay (Moved outside Nav) -->
 <div id="mobile-menu" class="fixed inset-0 z-[9999] bg-black translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.87,0,0.13,1)] flex items-center justify-center" aria-hidden="true">
-  <div class="absolute inset-0 bg-black z-0"></div>
-  <!-- Dynamic Background Image Container -->
+  <div class="menu-backdrop absolute inset-0 bg-black z-0"></div>
   <div id="menu-bg" class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-0 transition-opacity duration-500 z-0 pointer-events-none"></div>
   <div class="absolute inset-0 bg-black/60 z-0 pointer-events-none transition-opacity duration-500" id="menu-overlay"></div>
   <div class="absolute inset-0 bg-mesh opacity-20 pointer-events-none z-0"></div>
   
-  <div class="relative z-10 w-full h-full flex flex-col items-center justify-center gap-0 md:gap-2 overflow-y-auto pt-40 pb-12">
+  <div class="menu-links group relative z-10 w-full h-full flex flex-col items-center justify-center gap-0 md:gap-2 overflow-y-auto pt-40 pb-12">
     <a href="index.html" data-bg="assets/Hamburger_1.GIF" aria-label="Home" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-100 block py-1 group-hover:opacity-50 hover:!opacity-100">Home</a>
     <a href="about.html" data-bg="assets/Hamburger_2.GIF" aria-label="About" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-150 block py-1 group-hover:opacity-50 hover:!opacity-100">About</a>
     <a href="services.html" data-bg="assets/Hamburger_3.GIF" aria-label="Services" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-200 block py-1 group-hover:opacity-50 hover:!opacity-100">Services</a>

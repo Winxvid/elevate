@@ -30,13 +30,9 @@
       }
       body {
         font-family: 'Inter', sans-serif;
-        background-color: #08070b;
-        background-image: 
-          radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.15) 0%, transparent 40%),
-          radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.2) 0%, transparent 50%),
-          radial-gradient(circle at 50% 100%, rgba(233, 213, 255, 0.15) 0%, transparent 60%),
-          linear-gradient(to bottom, #08070b 0%, #0c0b14 100%);
-        color: #fff;
+        background-color: var(--surface-canvas);
+        background-image: none;
+        color: var(--text-primary);
         margin: 0;
         overflow-x: hidden;
         -webkit-font-smoothing: antialiased;
@@ -70,75 +66,6 @@
         -webkit-backdrop-filter: blur(20px);
         border: 1px solid rgba(255, 255, 255, 0.1);
       }
-      .btn-solid { 
-            position: relative;
-            background: transparent !important;
-            color: #a855f7 !important; 
-            padding: 18px 45px; 
-            font-weight: 800; 
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none !important;
-            cursor: pointer;
-            border-radius: 9999px;
-            overflow: hidden;
-            border: 1px solid rgba(168, 85, 247, 0.1);
-            transition: all 0.3s ease;
-            box-shadow: 0 0 10px rgba(168, 85, 247, 0.1);
-            z-index: 1;
-        }
-
-        .btn-solid::before {
-            content: "";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 400%; 
-            height: 400%;
-            background: conic-gradient(
-                from 0deg at 50% 50%,
-                transparent 50%,
-                #a855f7 70%,
-                #ffffff 100%
-            );
-            z-index: -2;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            will-change: transform;
-        }
-
-        .btn-solid::after {
-            content: "";
-            position: absolute;
-            inset: 3px; 
-            background: #ffffff;
-            border-radius: 9999px;
-            z-index: -1;
-        }
-
-        .btn-solid:hover::before {
-           opacity: 1; 
-           animation: borderRotate 2s linear infinite;
-        }
-
-        .btn-solid:hover {
-            transform: scale(1.05);
-            color: #7e22ce !important;
-            box-shadow: 0 0 50px rgba(168, 85, 247, 0.7); 
-            border-color: transparent;
-        }
-        
-        .btn-solid span {
-            position: relative;
-            z-index: 10;
-        }
-
-        @keyframes borderRotate {
-            from { transform: translate(-50%, -50%) rotate(0deg); }
-            to { transform: translate(-50%, -50%) rotate(360deg); }
-        }
       
     /* Epic Ken Burns Effect */
     @keyframes epicZoom {
@@ -221,7 +148,7 @@
   <div id="navbar-container"></div>
   <main>
     <!-- 1. MAIN HERO SECTION (Video Background + Text) -->
-    <div class="hero-wrapper relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="hero-wrapper relative min-h-screen flex items-center justify-center overflow-hidden" data-surface="media">
       <!-- Background Video -->
       <video autoplay loop muted playsinline preload="metadata" class="absolute inset-0 w-full h-full object-cover opacity-50 z-0 pointer-events-none">
         <source src="assets/Services_Hero_video.mp4" type="video/mp4">
@@ -238,7 +165,7 @@
             
             <!-- Massive Statement Title -->
             <h1 class="hero-title porsche-font text-7xl md:text-[10rem] leading-[0.8] text-white tracking-tight italic mb-12 opacity-0 translate-y-10">
-                OUR <span class="text-[#a855f7]">SERVICES.</span>
+                OUR <span class="text-purple-400">SERVICES.</span>
             </h1>
 
             <!-- Description Text -->
@@ -249,11 +176,12 @@
       </div>
       
       <!-- Scroll Down Indicator -->
-      <div class="scroll-indicator absolute bottom-10 left-1/2 -translate-x-1/2 z-10 animate-bounce text-white/50">
+      <div class="scroll-indicator absolute bottom-16 left-1/2 -translate-x-1/2 z-20 animate-bounce text-white/50">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
         </svg>
       </div>
+      <div class="hero-exit-fade absolute bottom-0 left-0 right-0 z-10" aria-hidden="true"></div>
     </div>
 
     <script>
@@ -701,7 +629,7 @@
         <div class="max-w-[1400px] mx-auto px-6 relative z-10">
           <div class="gallery-grid" id="gallery-grid">
             <!-- Card 1 — Paint Protection Film -->
-            <div class="gallery-card" data-index="0">
+            <div class="gallery-card" data-index="0" data-surface="media">
               <img class="card-img" src="assets/Paint_Protection_Film.jpg" alt="Paint Protection Film" loading="lazy" decoding="async">
               <div class="card-scrim"></div>
               <div class="card-content">
@@ -713,7 +641,7 @@
               </button>
             </div>
             <!-- Card 2 — Vinyl Wraps -->
-            <div class="gallery-card" data-index="1">
+            <div class="gallery-card" data-index="1" data-surface="media">
               <img class="card-img" src="assets/Vinyl_wraps.jpg" alt="Vinyl Wraps" loading="lazy" decoding="async">
               <div class="card-scrim"></div>
               <div class="card-content">
@@ -725,7 +653,7 @@
               </button>
             </div>
             <!-- Card 3 — Window Tint -->
-            <div class="gallery-card" data-index="2">
+            <div class="gallery-card" data-index="2" data-surface="media">
               <img class="card-img" src="assets/Window_tint.JPG" alt="Window Tint" loading="lazy" decoding="async">
               <div class="card-scrim"></div>
               <div class="card-content">
@@ -737,7 +665,7 @@
               </button>
             </div>
             <!-- Card 4 — Auto Detail -->
-            <div class="gallery-card" data-index="3">
+            <div class="gallery-card" data-index="3" data-surface="media">
               <img class="card-img" src="assets/Auto_Detail.jpg" alt="Auto Detail" loading="lazy" decoding="async">
               <div class="card-scrim"></div>
               <div class="card-content">
@@ -755,7 +683,7 @@
       <!-- ═══════════════════════════════════════════════════════════════
            ULTRA-PREMIUM PARALLAX CTA — Layered Depth with Floating Text
            ═══════════════════════════════════════════════════════════════ -->
-      <section id="svc-parallax-cta" class="relative w-full" style="height: 200vh;">
+      <section id="svc-parallax-cta" class="relative w-full" data-surface="media" style="height: 200vh;">
 
         <!-- LAYER 1: Sticky Background -->
         <div class="sticky top-0 w-full h-screen overflow-hidden">
@@ -766,7 +694,7 @@
               src="https://images.squarespace-cdn.com/content/v1/67053ead069230112a5e9280/15a2f83f-a017-4178-9273-17f19da9677a/unsplash-image-ZNkiEWL02mI.jpg?format=2500w" 
               alt="Tailored Excellence Background" 
               class="w-full h-full object-cover ken-burns"
-              loading="lazy" decoding="async"
+              decoding="async"
             />
           </div>
 
@@ -843,7 +771,7 @@
 
 
   <!-- ==================== FULLSCREEN MODAL ==================== -->
-  <div class="gallery-modal" id="gallery-modal">
+  <div class="gallery-modal" id="gallery-modal" data-surface="media">
     <div class="modal-scrim"></div>
 
     <!-- Close -->
