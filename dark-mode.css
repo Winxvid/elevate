@@ -349,18 +349,62 @@ textarea:focus-visible {
   background-color: var(--surface-canvas);
 }
 
-.bg-zinc-900,
-.bg-zinc-950\/20,
-.bg-zinc-950\/50,
-.bg-zinc-950\/80 {
+.bg-zinc-900 {
   background-color: var(--surface-raised);
 }
 
-.bg-white\/5,
-.bg-white\/10,
-.bg-white\/15,
+/* Keep translucent overlays translucent so photos and video remain visible. */
+.bg-zinc-950\/20 {
+  background-color: rgba(20, 17, 29, 0.20);
+}
+.bg-zinc-950\/50 {
+  background-color: rgba(20, 17, 29, 0.50);
+}
+.bg-zinc-950\/80 {
+  background-color: rgba(20, 17, 29, 0.72);
+}
+
+.bg-white\/5 {
+  background-color: rgba(245, 243, 250, 0.05);
+}
+.bg-white\/10 {
+  background-color: rgba(245, 243, 250, 0.10);
+}
+.bg-white\/15 {
+  background-color: rgba(245, 243, 250, 0.15);
+}
 .bg-white\/60 {
-  background-color: var(--surface-raised);
+  background-color: rgba(255, 255, 255, 0.60);
+}
+
+[data-theme="light"] .bg-zinc-950\/20 {
+  background-color: rgba(255, 255, 255, 0.42);
+}
+[data-theme="light"] .bg-zinc-950\/50 {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+[data-theme="light"] .bg-zinc-950\/80 {
+  background-color: rgba(255, 255, 255, 0.82);
+}
+[data-theme="light"] .bg-white\/5 {
+  background-color: rgba(18, 16, 26, 0.05);
+}
+[data-theme="light"] .bg-white\/10 {
+  background-color: rgba(18, 16, 26, 0.08);
+}
+[data-theme="light"] .bg-white\/15 {
+  background-color: rgba(18, 16, 26, 0.10);
+}
+[data-theme="light"] .bg-white\/60 {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+/* Photo CTAs stay dark scrims in both themes so white copy remains readable. */
+[data-surface="media"].bg-zinc-950\/80,
+[data-surface="media"] .bg-zinc-950\/80,
+[data-theme="light"] [data-surface="media"].bg-zinc-950\/80,
+[data-theme="light"] [data-surface="media"] .bg-zinc-950\/80 {
+  background-color: rgba(5, 4, 7, 0.58);
 }
 
 .bg-purple-500,
@@ -397,10 +441,18 @@ textarea:focus-visible {
   --tw-gradient-to: var(--surface-canvas) var(--tw-gradient-to-position);
 }
 
-[data-surface="media"] .from-\[\#08070b\],
-[data-surface="media"] .to-\[\#08070b\] {
+/* Keep the transparent midpoint so CTA photos stay visible under the fade. */
+[data-surface="media"] .from-\[\#08070b\] {
   --tw-gradient-from: #050407 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(5 4 7 / 0) var(--tw-gradient-to-position);
+}
+
+[data-surface="media"] .to-\[\#08070b\] {
   --tw-gradient-to: #050407 var(--tw-gradient-to-position);
+}
+
+[data-surface="media"] .bg-gradient-to-b.from-\[\#08070b\].via-transparent.to-\[\#08070b\] {
+  background-image: linear-gradient(to bottom, rgba(5, 4, 7, 0.88), rgba(5, 4, 7, 0.18), rgba(5, 4, 7, 0.88));
 }
 
 [data-surface="media"] .bg-black,
@@ -640,7 +692,7 @@ footer .footer-muted {
 }
 
 footer .bg-white\/5 {
-  background-color: #14111D;
+  background-color: rgba(245, 243, 250, 0.06);
   border-color: #2A2538;
 }
 
