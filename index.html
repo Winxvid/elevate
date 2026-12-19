@@ -2,9 +2,25 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Elevated Auto Wraps | San Antonio Vehicle Customization</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="San Antonio's premier auto styling studio for vinyl wraps, paint protection film, window tint, and vehicle customization. Woman-owned and operated.">
+    <link rel="canonical" href="https://elevatedwraps.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Elevated Auto Wraps">
+    <meta property="og:title" content="Elevated Auto Wraps | San Antonio Vehicle Customization">
+    <meta property="og:description" content="San Antonio's premier auto styling studio for vinyl wraps, paint protection film, window tint, and vehicle customization. Woman-owned and operated.">
+    <meta property="og:url" content="https://elevatedwraps.vercel.app/">
+    <meta property="og:image" content="https://elevatedwraps.vercel.app/assets/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Elevated Auto Wraps | San Antonio Vehicle Customization">
+    <meta name="twitter:description" content="San Antonio's premier auto styling studio for vinyl wraps, paint protection film, window tint, and vehicle customization. Woman-owned and operated.">
+    <meta name="twitter:image" content="https://elevatedwraps.vercel.app/assets/logo.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/tailwind.css">
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -422,16 +438,7 @@
 
   <!-- Footer -->
   <div id="footer-container" class="reveal-on-scroll"></div>
-  <script>
-    fetch('footer.html')
-      .then(response => response.text())
-      .then(html => {
-        document.getElementById('footer-container').innerHTML = html;
-        if (window.UnicornStudio) {
-          window.UnicornStudio.init();
-        }
-      });
-  </script>
+
   <script>
     // UnicornStudio initialization
     (function(){
@@ -457,14 +464,7 @@
       }
     })();
   </script>
-  <script>
-    // Dynamically load the navbar from navbar.html
-    fetch('navbar.html')
-      .then(response => response.text())
-      .then(html => {
-        document.getElementById('navbar-container').innerHTML = html;
-      });
-  </script>
+
   <script>
     // Hero Image Sequence
     const heroCanvas = document.getElementById('hero-canvas');

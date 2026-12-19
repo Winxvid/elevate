@@ -2,9 +2,25 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Elevated Auto Wraps | San Antonio Vehicle Customization</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Styling Services | Elevated Auto Wraps San Antonio</title>
+    <meta name="description" content="Explore paint protection film, vinyl wraps, window tint, and auto detailing at Elevated Auto Wraps in San Antonio.">
+    <link rel="canonical" href="https://elevatedwraps.vercel.app/services">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Elevated Auto Wraps">
+    <meta property="og:title" content="Auto Styling Services | Elevated Auto Wraps San Antonio">
+    <meta property="og:description" content="Explore paint protection film, vinyl wraps, window tint, and auto detailing at Elevated Auto Wraps in San Antonio.">
+    <meta property="og:url" content="https://elevatedwraps.vercel.app/services">
+    <meta property="og:image" content="https://elevatedwraps.vercel.app/assets/Paint_Protection_Film.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Auto Styling Services | Elevated Auto Wraps San Antonio">
+    <meta name="twitter:description" content="Explore paint protection film, vinyl wraps, window tint, and auto detailing at Elevated Auto Wraps in San Antonio.">
+    <meta name="twitter:image" content="https://elevatedwraps.vercel.app/assets/Paint_Protection_Film.jpg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/tailwind.css">
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -845,22 +861,7 @@
   </main>
 
   <div id="footer-container"></div>
-  <script>
-    fetch('navbar.html')
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById('navbar-container').innerHTML = html;
-      });
-    fetch('footer.html')
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById('footer-container').innerHTML = html;
-        // Re-init Unicorn Studio so footer social icons render
-        if (window.UnicornStudio && window.UnicornStudio.init) {
-          window.UnicornStudio.init();
-        }
-      });
-  </script>
+
 
   <!-- ==================== FULLSCREEN MODAL ==================== -->
   <div class="gallery-modal" id="gallery-modal">
@@ -891,7 +892,7 @@
       <!-- Slide track — holds current slide; incoming slides are created dynamically -->
       <div class="modal-slide-track" id="modal-slide-track">
         <div class="modal-slide" id="modal-slide-current">
-          <img class="modal-img" id="modal-img" src="" alt="">
+          <img class="modal-img" id="modal-img" alt="Service preview">
         </div>
       </div>
       <div class="modal-img-scrim"></div>
@@ -1084,7 +1085,7 @@
           title: 'Paint Protection Film.',
           img: 'assets/Paint_Protection_Film.jpg',
           desc: "Protect and enhance your vehicle with PPF wraps available in gloss, satin, track film, and custom colors or patterns. Shields against scratches, chips, and paint damage.",
-          link: 'PPFPage.html'
+          link: 'ppf.html'
         },
         {
           title: 'Vinyl Wraps.',

@@ -2,9 +2,25 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Elevated Auto Wraps | Get a Quote</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get a Quote | Elevated Auto Wraps San Antonio</title>
+    <meta name="description" content="Request a consultation for vinyl wraps, PPF, window tint, or auto detailing. Schedule with Elevated Auto Wraps in San Antonio.">
+    <link rel="canonical" href="https://elevatedwraps.vercel.app/quote">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Elevated Auto Wraps">
+    <meta property="og:title" content="Get a Quote | Elevated Auto Wraps San Antonio">
+    <meta property="og:description" content="Request a consultation for vinyl wraps, PPF, window tint, or auto detailing. Schedule with Elevated Auto Wraps in San Antonio.">
+    <meta property="og:url" content="https://elevatedwraps.vercel.app/quote">
+    <meta property="og:image" content="https://elevatedwraps.vercel.app/assets/Quote_Background.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Get a Quote | Elevated Auto Wraps San Antonio">
+    <meta name="twitter:description" content="Request a consultation for vinyl wraps, PPF, window tint, or auto detailing. Schedule with Elevated Auto Wraps in San Antonio.">
+    <meta name="twitter:image" content="https://elevatedwraps.vercel.app/assets/Quote_Background.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/tailwind.css">
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.0.3/dist/unicornStudio.umd.js"></script>
@@ -136,8 +152,9 @@
           appearance: none;
         }
         .neu-field::placeholder { 
-          color: rgba(255,255,255,0.25); 
+          color: rgba(236, 232, 255, 0.72); 
           font-style: italic; 
+          opacity: 1;
         }
         .neu-field:focus { 
           outline: none; 
@@ -305,29 +322,29 @@
                   </div>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
                     <div class="space-y-3">
-                      <label class="text-[9px] text-zinc-500 uppercase font-black tracking-[0.3em] md:tracking-[0.4em] block pl-1">First Name <span class="text-purple-400">*</span></label>
-                      <input required class="w-full neu-field rounded-xl md:rounded-2xl p-4 md:p-5 text-sm md:text-base italic font-light pl-5 md:pl-6" placeholder="John" type="text">
+                      <label for="first-name" class="text-[9px] text-zinc-500 uppercase font-black tracking-[0.3em] md:tracking-[0.4em] block pl-1">First Name <span class="text-purple-400">*</span></label>
+                      <input id="first-name" name="firstName" required autocomplete="given-name" class="w-full neu-field rounded-xl md:rounded-2xl p-4 md:p-5 text-sm md:text-base italic font-light pl-5 md:pl-6" placeholder="John" type="text">
                     </div>
                     <div class="space-y-3">
-                      <label class="text-[9px] text-zinc-500 uppercase font-black tracking-[0.3em] md:tracking-[0.4em] block pl-1">Last Name <span class="text-purple-400">*</span></label>
-                      <input required class="w-full neu-field rounded-xl md:rounded-2xl p-4 md:p-5 text-sm md:text-base italic font-light pl-5 md:pl-6" placeholder="Doe" type="text">
+                      <label for="last-name" class="text-[9px] text-zinc-500 uppercase font-black tracking-[0.3em] md:tracking-[0.4em] block pl-1">Last Name <span class="text-purple-400">*</span></label>
+                      <input id="last-name" name="lastName" required autocomplete="family-name" class="w-full neu-field rounded-xl md:rounded-2xl p-4 md:p-5 text-sm md:text-base italic font-light pl-5 md:pl-6" placeholder="Doe" type="text">
                     </div>
                     <div class="space-y-3">
-                      <label class="text-[9px] text-zinc-500 uppercase font-black tracking-[0.3em] md:tracking-[0.4em] block pl-1">Email Address <span class="text-purple-400">*</span></label>
+                      <label for="email" class="text-[9px] text-zinc-500 uppercase font-black tracking-[0.3em] md:tracking-[0.4em] block pl-1">Email Address <span class="text-purple-400">*</span></label>
                       <div class="relative group">
                         <div class="absolute left-4 md:left-5 top-1/2 -translate-y-1/2 text-zinc-600 group-focus-within:text-purple-400 transition-colors pointer-events-none">
                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
                         </div>
-                        <input required class="w-full neu-field rounded-xl md:rounded-2xl p-4 md:p-5 text-sm md:text-base italic font-light pl-10 md:pl-12" placeholder="client@domain.com" type="email">
+                        <input id="email" name="email" required autocomplete="email" class="w-full neu-field rounded-xl md:rounded-2xl p-4 md:p-5 text-sm md:text-base italic font-light pl-10 md:pl-12" placeholder="client@domain.com" type="email">
                       </div>
                     </div>
                     <div class="space-y-3">
-                      <label class="text-[9px] text-zinc-500 uppercase font-black tracking-[0.3em] md:tracking-[0.4em] block pl-1">Phone Number</label>
+                      <label for="phone" class="text-[9px] text-zinc-500 uppercase font-black tracking-[0.3em] md:tracking-[0.4em] block pl-1">Phone Number</label>
                       <div class="relative group">
                         <div class="absolute left-4 md:left-5 top-1/2 -translate-y-1/2 text-zinc-600 group-focus-within:text-purple-400 transition-colors pointer-events-none">
                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
                         </div>
-                        <input class="w-full neu-field rounded-xl md:rounded-2xl p-4 md:p-5 text-sm md:text-base italic font-light pl-10 md:pl-12" placeholder="(210) 201-4999" type="tel">
+                        <input id="phone" name="phone" autocomplete="tel" inputmode="tel" class="w-full neu-field rounded-xl md:rounded-2xl p-4 md:p-5 text-sm md:text-base italic font-light pl-10 md:pl-12" placeholder="(210) 201-4999" type="tel">
                       </div>
                     </div>
                   </div>
@@ -340,31 +357,31 @@
                     <h3 class="text-[9px] md:text-[13px] font-black uppercase tracking-[0.4em] md:tracking-[0.5em] text-zinc-300">Services Required</h3>
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
-                    <button type="button" class="neu-service-btn flex items-center justify-between p-4 md:p-6" data-service="PAINT PROTECTION FILM">
+                    <button type="button" class="neu-service-btn flex items-center justify-between p-4 md:p-6" data-service="PAINT PROTECTION FILM" aria-pressed="false">
                       <span class="text-[9px] md:text-[11px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em]">Paint Protection Film</span>
                       <div class="icon-well p-2 md:p-3">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 md:w-6 md:h-6"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
                       </div>
                     </button>
-                    <button type="button" class="neu-service-btn flex items-center justify-between p-4 md:p-6" data-service="VINYL WRAPS">
+                    <button type="button" class="neu-service-btn flex items-center justify-between p-4 md:p-6" data-service="VINYL WRAPS" aria-pressed="false">
                       <span class="text-[9px] md:text-[11px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em]">Vinyl Wraps</span>
                       <div class="icon-well p-2 md:p-3">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 md:w-6 md:h-6"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>
                       </div>
                     </button>
-                    <button type="button" class="neu-service-btn flex items-center justify-between p-4 md:p-6" data-service="WINDOW TINT">
+                    <button type="button" class="neu-service-btn flex items-center justify-between p-4 md:p-6" data-service="WINDOW TINT" aria-pressed="false">
                       <span class="text-[9px] md:text-[11px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em]">Window Tint</span>
                       <div class="icon-well p-2 md:p-3">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 md:w-6 md:h-6"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
                       </div>
                     </button>
-                    <button type="button" class="neu-service-btn flex items-center justify-between p-4 md:p-6" data-service="AUTO DETAIL">
+                    <button type="button" class="neu-service-btn flex items-center justify-between p-4 md:p-6" data-service="AUTO DETAIL" aria-pressed="false">
                       <span class="text-[9px] md:text-[11px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em]">Auto Detail</span>
                       <div class="icon-well p-2 md:p-3">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 md:w-6 md:h-6"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
                       </div>
                     </button>
-                    <button type="button" class="neu-service-btn flex items-center justify-between p-4 md:p-6 sm:col-span-2" data-service="OTHER">
+                    <button type="button" class="neu-service-btn flex items-center justify-between p-4 md:p-6 sm:col-span-2" data-service="OTHER" aria-pressed="false">
                       <span class="text-[9px] md:text-[11px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em]">Other</span>
                       <div class="icon-well p-2 md:p-3">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 md:w-6 md:h-6"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
@@ -440,17 +457,6 @@
   <div id="footer-container"></div>
 
   <script>
-    fetch('navbar.html')
-      .then(res => res.text())
-      .then(html => { document.getElementById('navbar-container').innerHTML = html; });
-    fetch('footer.html')
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById('footer-container').innerHTML = html;
-        if (window.UnicornStudio) { window.UnicornStudio.init(); }
-      });
-  </script>
-  <script>
     (function(){
       var u = window.UnicornStudio;
       if(u && u.init){
@@ -490,11 +496,13 @@
           
           if (isSelected) {
             btn.classList.remove('selected');
+            btn.setAttribute('aria-pressed', 'false');
             btn.querySelector('span').classList.remove('text-purple-400');
             btn.querySelector('.icon-well svg').style.stroke = '';
             selectedServices.delete(serviceName);
           } else {
             btn.classList.add('selected');
+            btn.setAttribute('aria-pressed', 'true');
             btn.querySelector('span').classList.add('text-purple-400');
             btn.querySelector('.icon-well svg').style.stroke = '#a855f7';
             selectedServices.add(serviceName);

@@ -2,9 +2,25 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Elevated Auto Wraps | About</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Elevated Auto Wraps | Woman-Owned San Antonio Studio</title>
+    <meta name="description" content="Meet Miranda Reyes and the story of Elevated Auto Wraps, Texas's first woman-owned and operated vehicle wrap studio in San Antonio.">
+    <link rel="canonical" href="https://elevatedwraps.vercel.app/about">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Elevated Auto Wraps">
+    <meta property="og:title" content="About Elevated Auto Wraps | Woman-Owned San Antonio Studio">
+    <meta property="og:description" content="Meet Miranda Reyes and the story of Elevated Auto Wraps, Texas's first woman-owned and operated vehicle wrap studio in San Antonio.">
+    <meta property="og:url" content="https://elevatedwraps.vercel.app/about">
+    <meta property="og:image" content="https://elevatedwraps.vercel.app/assets/about.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Elevated Auto Wraps | Woman-Owned San Antonio Studio">
+    <meta name="twitter:description" content="Meet Miranda Reyes and the story of Elevated Auto Wraps, Texas's first woman-owned and operated vehicle wrap studio in San Antonio.">
+    <meta name="twitter:image" content="https://elevatedwraps.vercel.app/assets/about.jpg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/tailwind.css">
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -253,7 +269,7 @@
                 <video class="w-full h-full object-cover" src="assets/About-vid.mp4" autoplay muted loop playsinline></video>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-white/10 pointer-events-none z-20"></div>
               </div>
-              <a href="https://www.instagram.com/mirandareyes_007" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-8 md:p-10 bg-zinc-900 text-white rounded-[2rem] md:rounded-[3rem] hover:bg-purple-600 hover:text-white transition-all group relative overflow-hidden font-black uppercase tracking-[0.4em] text-[10px] md:text-xs shadow-2xl" style="opacity: 1; transform: none;">
+              <a href="https://www.instagram.com/mirandareyes_007" target="_blank" rel="noopener noreferrer" aria-label="Follow Miranda Reyes on Instagram" class="flex items-center justify-between p-8 md:p-10 bg-zinc-900 text-white rounded-[2rem] md:rounded-[3rem] hover:bg-purple-600 hover:text-white transition-all group relative overflow-hidden font-black uppercase tracking-[0.4em] text-[10px] md:text-xs shadow-2xl" style="opacity: 1; transform: none;">
                 <span>Follow the Journey</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-5 h-5 md:w-6 h-6 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
               </a>
@@ -388,7 +404,7 @@
       <!-- Shared-element fullscreen -->
       <div id="pc-fullscreen">
         <button id="pc-fs-close" aria-label="Close">×</button>
-        <img id="pc-fs-img" src="" alt="">
+        <img id="pc-fs-img" alt="Fullscreen gallery photo">
       </div>
 
       <div style="overflow:hidden;">
@@ -677,22 +693,7 @@
   </main>
 
   <div id="footer-container"></div>
-  <script>
-    fetch('navbar.html')
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById('navbar-container').innerHTML = html;
-      });
-    fetch('footer.html')
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById('footer-container').innerHTML = html;
-        // Re-init Unicorn Studio if it's already loaded to catch the new footer elements
-        if (window.UnicornStudio) {
-          window.UnicornStudio.init();
-        }
-      });
-  </script>
+
   <script>
     // UnicornStudio initialization
     (function(){

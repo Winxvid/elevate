@@ -1,0 +1,14 @@
+{
+  "name": "elevate",
+  "private": true,
+  "description": "Elevated Auto Wraps static site",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./css/tailwind.css --minify",
+    "build": "npm run build:css && node scripts/build.mjs",
+    "lint": "node scripts/lint.mjs",
+    "preview": "npm run build && node scripts/preview.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

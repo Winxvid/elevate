@@ -1,0 +1,23 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/PPFPage.html",
+      "destination": "/ppf",
+      "permanent": true
+    },
+    {
+      "source": "/PPFPage",
+      "destination": "/ppf",
+      "permanent": true
+    },
+    {
+      "source": "/ppf.html",
+      "destination": "/ppf",
+      "permanent": true
+    }
+  ]
+}
