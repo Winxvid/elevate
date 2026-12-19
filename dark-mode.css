@@ -175,6 +175,9 @@
 /* zinc-400 (#a1a1aa = 2.4:1 on #faf9fd) — fails WCAG AA, override */
 [data-theme="light"] .text-zinc-400    { color: #4e4872 !important; }
 /* zinc-500 ≈ 4.9:1  zinc-600 ≈ 9.8:1 — already readable, no override */
+[data-theme="light"] .text-zinc-500    { color: #4e4872 !important; }
+[data-theme="light"] .text-zinc-600    { color: #3f3a5c !important; }
+[data-theme="light"] .text-zinc-700    { color: #2e2949 !important; }
 
 /* Purple: deepen for light-bg contrast */
 [data-theme="light"] .text-purple-300  { color: #7c3aed !important; }
@@ -248,7 +251,7 @@
 [data-theme="light"] .bg-\[\#08070b\]  { background-color: #faf9fd !important; }
 
 /* bg-black: only non-overlay uses (not absolute/fixed positioned overlay divs) */
-[data-theme="light"] .bg-black:not(.absolute):not(.fixed):not([style]) {
+[data-theme="light"] .bg-black:not(.absolute):not(.fixed):not([style]):not(section) {
   background-color: #f1edf9 !important;
 }
 
@@ -276,7 +279,14 @@
 
 /* Inline style dark backgrounds */
 [data-theme="light"] [style*="background-color: #08070b"],
-[data-theme="light"] [style*="background-color: rgb(8, 7, 11)"] {
+[data-theme="light"] [style*="background-color: rgb(8, 7, 11)"],
+[data-theme="light"] [style*="background: #08070b"] {
+  background: #faf9fd !important;
+  background-color: #faf9fd !important;
+}
+
+/* Quote page shell: keep the photo readable, but lift the surrounding chrome */
+[data-theme="light"] body.bg-\[\#08070b\] {
   background-color: #faf9fd !important;
 }
 
@@ -503,7 +513,7 @@
   outline: none !important;
 }
 [data-theme="light"] input::placeholder,
-[data-theme="light"] textarea::placeholder { color: #9390aa !important; }
+[data-theme="light"] textarea::placeholder { color: #4e4872 !important; opacity: 1 !important; }
 [data-theme="light"] select option {
   background: #faf9fd !important;
   color: #0e0c1a !important;
@@ -517,7 +527,11 @@
 }
 
 /* Input-leading icons */
-[data-theme="light"] .neu-card .text-zinc-600 { color: #9390aa !important; }
+[data-theme="light"] .neu-card .text-zinc-600 { color: #4e4872 !important; }
+[data-theme="light"] .neu-field::placeholder {
+  color: #4e4872 !important;
+  opacity: 1 !important;
+}
 
 [data-theme="light"] .neu-service-btn {
   background: rgba(255, 255, 255, 0.88) !important;
@@ -623,4 +637,63 @@ input, select, textarea {
   letter-spacing: normal;
   word-spacing: 0.08em;
   line-height: 1.1;
+}
+
+/* Dark-mode placeholder contrast on remaining forms */
+input::placeholder,
+textarea::placeholder {
+  opacity: 1;
+}
+
+/* Light theme: remaining solid dark page shells become pearl surfaces */
+[data-theme="light"] .bg-black.min-h-screen,
+[data-theme="light"] main .bg-black.min-h-screen {
+  background-color: #f4f0fb !important;
+}
+[data-theme="light"] #mobile-menu-btn .bg-white {
+  background-color: #ffffff !important;
+}
+
+/* About Instagram CTA sits on a dark story band; keep a dark pill with light label */
+[data-theme="light"] a.bg-zinc-900 {
+  background-color: #1a1628 !important;
+  color: #ffffff !important;
+}
+[data-theme="light"] a.bg-zinc-900 span,
+[data-theme="light"] a.bg-zinc-900 svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Cinematic heroes stay dark islands so media and titles remain legible */
+html[data-theme="light"] .hero,
+html[data-theme="light"] .hero-wrapper,
+html[data-theme="light"] section:has(video),
+html[data-theme="light"] section.bg-black:has([data-us-project]),
+html[data-theme="light"] section.bg-black {
+  background-color: #08070b !important;
+}
+
+[data-theme="light"] .hero .text-white,
+[data-theme="light"] .hero-wrapper .text-white,
+[data-theme="light"] .hero-wrapper .text-zinc-100,
+[data-theme="light"] .hero-wrapper .hero-title,
+[data-theme="light"] section:has(video) .text-white,
+[data-theme="light"] section:has(video) .text-white\/80,
+[data-theme="light"] section.bg-black:has([data-us-project]) .text-white,
+[data-theme="light"] section.bg-black:has([data-us-project]) .text-white\/50,
+[data-theme="light"] section.bg-black:has([data-us-project]) .text-purple-300,
+[data-theme="light"] section.bg-black .text-white {
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .hero-wrapper .text-purple-400,
+[data-theme="light"] section:has(video) .text-purple-500,
+[data-theme="light"] section.bg-black:has([data-us-project]) .text-purple-400 {
+  color: #c084fc !important;
+}
+
+[data-theme="light"] .hero-wrapper .text-white\/50,
+[data-theme="light"] .hero .text-white\/80 {
+  color: rgba(255, 255, 255, 0.8) !important;
 }

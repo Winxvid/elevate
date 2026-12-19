@@ -1,7 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
   const container = document.getElementById('navbar-container');
-  
-  if (!container) return;
 
   const checkForButton = () => {
     const btn = document.getElementById('mobile-menu-btn');
@@ -12,11 +10,11 @@ document.addEventListener('DOMContentLoaded', () => {
     return false;
   };
 
-  // Check immediately in case it's already there
   if (checkForButton()) return;
 
-  // Observe for changes
-  const observer = new MutationObserver((mutations) => {
+  if (!container) return;
+
+  const observer = new MutationObserver(() => {
     if (checkForButton()) {
       observer.disconnect();
     }
@@ -26,167 +24,160 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initMobileMenu() {
-  // Use requestAnimationFrame to ensure DOM is painted/stable
   requestAnimationFrame(() => {
     const btn = document.getElementById('mobile-menu-btn');
     const menu = document.getElementById('mobile-menu');
-    
-    // Safety check: prevent re-initializing if we've already done it
+
     if (!btn || !menu || btn.hasAttribute('data-init')) return;
 
-    // Mark as initialized
     btn.setAttribute('data-init', 'true');
 
-    // Remove existing listeners to prevent duplicates
     const newBtn = btn.cloneNode(true);
     btn.parentNode.replaceChild(newBtn, btn);
-
-    // Re-mark the new button after cloning
     newBtn.setAttribute('data-init', 'true');
 
-    // Use divs now instead of spans
-    const spans = newBtn.querySelectorAll('div > div'); 
+    const spans = newBtn.querySelectorAll('div > div');
     const links = menu.querySelectorAll('.mobile-link, .contact-info');
-    // Use closest to ensure we get the parent nav regardless of ID
     const mainNav = newBtn.closest('nav') || document.getElementById('main-nav');
     const menuBg = document.getElementById('menu-bg');
     let isOpen = false;
 
+    const linkContainer = menu.querySelector('.flex-col.gap-6');
+    if (linkContainer) linkContainer.classList.add('group');
 
-  // Add group class to container for hover effects
-  const linkContainer = menu.querySelector('.flex-col.gap-6');
-  if(linkContainer) linkContainer.classList.add('group');
+    function setMenuState(open) {
+      isOpen = open;
+      newBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      newBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
 
-  // Preload images and setup hover effects
-  links.forEach(link => {
-      // Rolling Text Effect for main links
+    links.forEach(link => {
       if (link.classList.contains('mobile-link') && !link.hasAttribute('data-text-rolled')) {
-          link.setAttribute('data-text-rolled', 'true');
-          const text = link.textContent.trim();
-          link.innerHTML = '';
-          
-          const letters = [...text];
-          letters.forEach((char, index) => {
-              const wrapper = document.createElement('span');
-              wrapper.className = 'roll-letter';
-              
-              const inner = document.createElement('span');
-              inner.className = 'roll-inner';
-              inner.style.transitionDelay = `${index * 70}ms`; // Slower stagger for wave effect
-              
-              // White Original
-              const topVal = document.createElement('span');
-              topVal.textContent = char === ' ' ? '\u00A0' : char;
-              topVal.className = 'block';
-              
-              // Purple Hover
-              const bottomVal = document.createElement('span');
-              bottomVal.textContent = char === ' ' ? '\u00A0' : char;
-              bottomVal.className = 'block text-purple-500';
-              
-              inner.appendChild(topVal);
-              inner.appendChild(bottomVal);
-              wrapper.appendChild(inner);
-              link.appendChild(wrapper);
-          });
+        link.setAttribute('data-text-rolled', 'true');
+        const text = (link.getAttribute('aria-label') || link.textContent).trim();
+        link.setAttribute('aria-label', text);
+        link.textContent = '';
+
+        const sr = document.createElement('span');
+        sr.className = 'sr-only';
+        sr.textContent = text;
+
+        const visual = document.createElement('span');
+        visual.className = 'roll-text';
+        visual.setAttribute('aria-hidden', 'true');
+
+        const letters = [...text];
+        letters.forEach((char, index) => {
+          const wrapper = document.createElement('span');
+          wrapper.className = 'roll-letter';
+          wrapper.setAttribute('aria-hidden', 'true');
+
+          const inner = document.createElement('span');
+          inner.className = 'roll-inner';
+          inner.style.transitionDelay = `${index * 70}ms`;
+
+          const topVal = document.createElement('span');
+          topVal.textContent = char === ' ' ? '\u00A0' : char;
+          topVal.className = 'block';
+          topVal.setAttribute('aria-hidden', 'true');
+
+          const bottomVal = document.createElement('span');
+          bottomVal.textContent = char === ' ' ? '\u00A0' : char;
+          bottomVal.className = 'block text-purple-500';
+          bottomVal.setAttribute('aria-hidden', 'true');
+
+          inner.appendChild(topVal);
+          inner.appendChild(bottomVal);
+          wrapper.appendChild(inner);
+          visual.appendChild(wrapper);
+        });
+
+        link.appendChild(sr);
+        link.appendChild(visual);
       }
 
-      if(link.dataset && link.dataset.bg) {
-          // Preload
-          const img = new Image();
-          img.src = link.dataset.bg;
+      if (link.dataset && link.dataset.bg) {
+        const img = new Image();
+        img.src = link.dataset.bg;
 
-          // Mouse interactions
-          link.addEventListener('mouseenter', () => {
-              if (menuBg) {
-                  menuBg.style.backgroundImage = `url('${link.dataset.bg}')`;
-                  menuBg.classList.remove('opacity-0');
-                  menuBg.classList.add('opacity-50');
-              }
-          });
-          
-          link.addEventListener('mouseleave', () => {
-              if (menuBg) {
-                  menuBg.classList.remove('opacity-50');
-                  menuBg.classList.add('opacity-0');
-              }
-          });
+        link.addEventListener('mouseenter', () => {
+          if (menuBg) {
+            menuBg.style.backgroundImage = `url('${link.dataset.bg}')`;
+            menuBg.classList.remove('opacity-0');
+            menuBg.classList.add('opacity-50');
+          }
+        });
+
+        link.addEventListener('mouseleave', () => {
+          if (menuBg) {
+            menuBg.classList.remove('opacity-50');
+            menuBg.classList.add('opacity-0');
+          }
+        });
       }
 
-      link.addEventListener('click', (e) => {
+      link.addEventListener('click', () => {
         const href = link.getAttribute('href');
-        // Only close menu for local actions (anchors, tel, mailto)
-        // For page navigation, we let the browser handle the transition naturally
-        // to avoid the "glitch" of revealing the old page before the new one loads.
         if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:')) {
-           if(isOpen) newBtn.click();
+          if (isOpen) newBtn.click();
         }
       });
-  });
+    });
 
-  newBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    isOpen = !isOpen;
-    if (isOpen) {
-      menu.classList.remove('translate-x-full');
-      document.body.style.overflow = 'hidden'; // Lock body scroll
-      
-      // Bring nav to front
-      if (mainNav) {
-        mainNav.classList.remove('z-[900]');
-        mainNav.classList.add('z-[10000]');
-      }
-      
-      // Animate hamburger to X
-      spans[0].style.transform = 'rotate(-45deg) translate(-5px, 6px)';
-      spans[1].style.opacity = '0';
-      spans[2].style.transform = 'rotate(45deg) translate(-5px, -6px)';
-      
-      // Stagger links
-      setTimeout(() => {
-        links.forEach(link => {
-          link.classList.remove('opacity-0', 'translate-y-8');
-        });
-      }, 300);
-    } else {
-      menu.classList.add('translate-x-full');
-      document.body.style.overflow = ''; // Unlock body scroll
-      
-      // Reset nav layering
-      if (mainNav) {
+    newBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const nextOpen = !isOpen;
+      setMenuState(nextOpen);
+      if (nextOpen) {
+        menu.classList.remove('translate-x-full');
+        document.body.style.overflow = 'hidden';
+
+        if (mainNav) {
+          mainNav.classList.remove('z-[900]');
+          mainNav.classList.add('z-[10000]');
+        }
+
+        spans[0].style.transform = 'rotate(-45deg) translate(-5px, 6px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(45deg) translate(-5px, -6px)';
+
         setTimeout(() => {
-          mainNav.classList.remove('z-[10000]');
-          mainNav.classList.add('z-[900]');
-        }, 500); // Wait for transition
+          links.forEach(link => {
+            link.classList.remove('opacity-0', 'translate-y-8');
+          });
+        }, 300);
+      } else {
+        menu.classList.add('translate-x-full');
+        document.body.style.overflow = '';
+
+        if (mainNav) {
+          setTimeout(() => {
+            mainNav.classList.remove('z-[10000]');
+            mainNav.classList.add('z-[900]');
+          }, 500);
+        }
+
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+
+        links.forEach(link => {
+          link.classList.add('opacity-0', 'translate-y-8');
+        });
       }
+    });
 
-      // Reset hamburger
-      spans[0].style.transform = 'none';
-      spans[1].style.opacity = '1';
-      spans[2].style.transform = 'none';
-      
-      // Reset links
-      links.forEach(link => {
-        link.classList.add('opacity-0', 'translate-y-8');
-      });
-    }
+    menu.addEventListener('click', (e) => {
+      if (isOpen && (e.target === menu || e.target.id === 'menu-overlay' || e.target.id === 'mobile-menu')) {
+        newBtn.click();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) {
+        newBtn.click();
+      }
+    });
   });
-
-  // Close when clicking outside content (on the overlay)
-  menu.addEventListener('click', (e) => {
-    if (isOpen && (e.target === menu || e.target.id === 'menu-overlay' || e.target.id === 'mobile-menu')) {
-      newBtn.click();
-    }
-  });
-
-  // Handle Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isOpen) {
-      newBtn.click();
-    }
-  });
-
-  }); // End requestAnimationFrame
 }
-
-

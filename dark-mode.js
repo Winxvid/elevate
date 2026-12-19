@@ -304,10 +304,17 @@
   function getCurrentTheme() {
     return document.documentElement.getAttribute('data-theme') || 'dark';
   }
+  function syncToggleLabel() {
+    const btn = document.getElementById('fluid-dark-toggle');
+    if (!btn) return;
+    const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+    btn.setAttribute('aria-label', next === 'light' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
   function switchTheme() {
     const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     setStoredTheme(next);
+    syncToggleLabel();
   }
 
   /* ─────────────────────────────────────────────────
@@ -373,11 +380,13 @@
 
     function onReady() {
       bindToggle();
+      syncToggleLabel();
       const nav = document.getElementById('navbar-container');
       if (nav && !document.getElementById('fluid-dark-toggle')) {
         const obs = new MutationObserver(() => {
           if (document.getElementById('fluid-dark-toggle')) {
             bindToggle();
+            syncToggleLabel();
             obs.disconnect();
           }
         });

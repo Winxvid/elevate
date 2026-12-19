@@ -2,9 +2,25 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Elevated Auto Wraps | San Antonio Vehicle Customization</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinyl Wraps | Elevated Auto Wraps San Antonio</title>
+    <meta name="description" content="Custom vinyl wraps in San Antonio: color change, graphics, and liveries installed with precision by Elevated Auto Wraps.">
+    <link rel="canonical" href="https://elevatedwraps.vercel.app/wraps">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Elevated Auto Wraps">
+    <meta property="og:title" content="Vinyl Wraps | Elevated Auto Wraps San Antonio">
+    <meta property="og:description" content="Custom vinyl wraps in San Antonio: color change, graphics, and liveries installed with precision by Elevated Auto Wraps.">
+    <meta property="og:url" content="https://elevatedwraps.vercel.app/wraps">
+    <meta property="og:image" content="https://elevatedwraps.vercel.app/assets/Vinyl_wraps.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Vinyl Wraps | Elevated Auto Wraps San Antonio">
+    <meta name="twitter:description" content="Custom vinyl wraps in San Antonio: color change, graphics, and liveries installed with precision by Elevated Auto Wraps.">
+    <meta name="twitter:image" content="https://elevatedwraps.vercel.app/assets/Vinyl_wraps.jpg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/tailwind.css">
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- GSAP for Scroll Animations -->
@@ -488,48 +504,8 @@
     </div>
   </main>
   <div id="footer-container"></div>
-  <script>
-    // Dynamically load navbar
-    fetch('navbar.html')
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById('navbar-container').innerHTML = html;
-      });
-    // Dynamically load footer
-    fetch('footer.html')
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById('footer-container').innerHTML = html;
-        if (window.UnicornStudio) {
-          window.UnicornStudio.init();
-        }
-      });
-  </script>
-  <script>
-    // UnicornStudio initialization
-    (function(){
-      var u = window.UnicornStudio;
-      if(u && u.init){
-        if(document.readyState === "loading"){
-          document.addEventListener("DOMContentLoaded", function(){u.init()});
-        }else{
-          u.init();
-        }
-      }else{
-        window.UnicornStudio = {isInitialized:!1};
-        var i = document.createElement("script");
-        i.src = "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.0.5/dist/unicornStudio.umd.js";
-        i.onload = function(){
-          if(document.readyState === "loading"){
-            document.addEventListener("DOMContentLoaded", function(){UnicornStudio.init()});
-          }else{
-            UnicornStudio.init();
-          }
-        };
-        (document.head||document.body).appendChild(i);
-      }
-    })();
-  </script>
+
+  <script src="unicorn.js"></script>
   <script>
     class EncryptedText {
       constructor(element, options = {}) {

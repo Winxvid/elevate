@@ -1,32 +1,59 @@
 <nav id="main-nav" class="fixed top-0 left-0 right-0 z-[900] flex items-center px-4 md:px-12 h-24 md:h-36 bg-black/20 backdrop-blur-2xl border-b border-white/5 transition-all duration-500">
   <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .mobile-link {
+      position: relative;
+    }
+    .roll-text {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
     .roll-letter {
       display: inline-block;
       position: relative;
-      height: 1.15em; 
-      line-height: 1.15em;
+      height: 1.22em;
+      line-height: 1.22em;
       overflow: hidden;
-      /* Significantly increased padding for italic overflow */
-      padding-right: 0.25em; 
-      /* Clean positive spacing between letters */
-      margin-right: 0.05em;
-      /* Align to baseline to better handle mix */
+      /* Room for italic side-bearings without looking loosely tracked */
+      padding: 0.04em 0.14em 0.1em 0.05em;
+      margin: -0.04em -0.06em -0.1em -0.02em;
       vertical-align: baseline;
     }
     .roll-inner {
-      display: block;
-      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); /* Slower luxurious easing */
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform;
     }
-    .mobile-link:hover .roll-inner {
-      /* Hover state: scroll up to show purple text */
-      transform: translateY(-50%);
+    .mobile-link:hover .roll-inner,
+    .mobile-link:focus-visible .roll-inner {
+      transform: translate3d(0, -50%, 0);
     }
-    /* Force child spans to match parent height for perfect scroll alignment */
     .roll-inner > span {
-      height: 1.15em;
-      line-height: 1.15em;
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 1.22em;
+      line-height: 1.22em;
+      white-space: pre;
+    }
+    .mobile-link:focus-visible {
+      outline: 2px solid #c084fc;
+      outline-offset: 6px;
+      border-radius: 4px;
     }
   </style>
   <div class="max-w-screen-2xl mx-auto w-full flex items-center justify-between relative">
@@ -39,7 +66,7 @@
       </a>
     </div>
     <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-      <a href="index.html"><img alt="Elevated Wraps" class="h-14 md:h-28 w-auto object-contain relative z-10 drop-shadow-[0_0_20px_rgba(255,255,255,0.1)]" src="assets/logo.png" decoding="async"></a>
+      <a href="index.html" aria-label="Elevated Auto Wraps home"><img alt="Elevated Wraps" class="h-14 md:h-28 w-auto object-contain relative z-10 drop-shadow-[0_0_20px_rgba(255,255,255,0.1)]" src="assets/logo.png" decoding="async"></a>
     </div>
     <div class="flex-1 flex justify-end">
       <!-- Desktop Navigation (Hidden, replaced by hamburger) -->
@@ -48,19 +75,19 @@
         <a href="about.html" class="text-white mx-2 text-sm font-medium tracking-wide hover:text-purple-400 transition-colors">About</a>
         <a href="services.html" class="text-white mx-2 text-sm font-medium tracking-wide hover:text-purple-400 transition-colors">Services</a>
         <a href="wraps.html" class="text-white mx-2 text-sm font-medium tracking-wide hover:text-purple-400 transition-colors">Wraps</a>
-        <a href="PPFPage.html" class="text-white mx-2 text-sm font-medium tracking-wide hover:text-purple-400 transition-colors">PPF</a>
+        <a href="ppf.html" class="text-white mx-2 text-sm font-medium tracking-wide hover:text-purple-400 transition-colors">PPF</a>
         <a href="quote.html" class="text-white mx-2 text-sm font-medium tracking-wide hover:text-purple-400 transition-colors">Quote</a>
       </div>
 
       <!-- Dark Mode Toggle -->
-      <button id="fluid-dark-toggle" class="fluid-dark-toggle mr-3" aria-label="Toggle dark mode" title="Toggle theme">
-        <span class="toggle-icon moon">☾</span>
-        <span class="toggle-icon sun">☀</span>
+      <button id="fluid-dark-toggle" type="button" class="fluid-dark-toggle mr-3" aria-label="Switch to light mode" title="Toggle theme">
+        <span class="toggle-icon moon" aria-hidden="true">☾</span>
+        <span class="toggle-icon sun" aria-hidden="true">☀</span>
       </button>
 
       <!-- Hamburger Button (Visible on all screens) -->
-      <button id="mobile-menu-btn" class="group z-[10000] relative p-2 text-white focus:outline-none">
-        <div class="w-8 h-8 flex flex-col items-end justify-center gap-1.5">
+      <button id="mobile-menu-btn" type="button" class="group z-[10000] relative p-2 text-white focus:outline-none" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <div class="w-8 h-8 flex flex-col items-end justify-center gap-1.5" aria-hidden="true">
           <div class="w-8 h-0.5 bg-white group-hover:bg-purple-400 transition-all duration-300 origin-right shadow-sm border border-transparent"></div>
           <div class="w-6 h-0.5 bg-white group-hover:bg-purple-400 transition-all duration-300 origin-right shadow-sm border border-transparent"></div>
           <div class="w-4 h-0.5 bg-white group-hover:bg-purple-400 transition-all duration-300 origin-right shadow-sm border border-transparent"></div>
@@ -69,15 +96,15 @@
     </div>
     
     <div class="md:hidden absolute left-0 top-1/2 -translate-y-1/2 flex items-center">
-      <a href="tel:2102014999" class="text-white opacity-90 p-3.5 bg-white/5 rounded-full border border-white/10 active:bg-purple-600 transition-colors">
-        <i class="fa-solid fa-phone text-sm"></i>
+      <a href="tel:2102014999" class="text-white opacity-90 p-3.5 bg-white/5 rounded-full border border-white/10 active:bg-purple-600 transition-colors" aria-label="Call (210) 201-4999">
+        <i class="fa-solid fa-phone text-sm" aria-hidden="true"></i>
       </a>
     </div>
   </div>
 </nav>
 
 <!-- Full Screen Navigation Overlay (Moved outside Nav) -->
-<div id="mobile-menu" class="fixed inset-0 z-[9999] bg-black translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.87,0,0.13,1)] flex items-center justify-center">
+<div id="mobile-menu" class="fixed inset-0 z-[9999] bg-black translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.87,0,0.13,1)] flex items-center justify-center" aria-hidden="true">
   <div class="absolute inset-0 bg-black z-0"></div>
   <!-- Dynamic Background Image Container -->
   <div id="menu-bg" class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-0 transition-opacity duration-500 z-0 pointer-events-none"></div>
@@ -85,19 +112,19 @@
   <div class="absolute inset-0 bg-mesh opacity-20 pointer-events-none z-0"></div>
   
   <div class="relative z-10 w-full h-full flex flex-col items-center justify-center gap-0 md:gap-2 overflow-y-auto pt-40 pb-12">
-    <a href="index.html" data-bg="assets/Hamburger_1.GIF" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-100 block py-1 group-hover:opacity-50 hover:!opacity-100">Home</a>
-    <a href="about.html" data-bg="assets/Hamburger_2.GIF" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-150 block py-1 group-hover:opacity-50 hover:!opacity-100">About</a>
-    <a href="services.html" data-bg="assets/Hamburger_3.GIF" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-200 block py-1 group-hover:opacity-50 hover:!opacity-100">Services</a>
-    <a href="wraps.html" data-bg="assets/Hamburger_4.GIF" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-250 block py-1 group-hover:opacity-50 hover:!opacity-100">Wraps</a>
-    <a href="PPFPage.html" data-bg="assets/Hamburger_5.GIF" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-300 block py-1 group-hover:opacity-50 hover:!opacity-100">PPF</a>
-    <a href="quote.html" data-bg="assets/Hamburger_6.GIF" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-350 block py-1 group-hover:opacity-50 hover:!opacity-100">Quote</a>
+    <a href="index.html" data-bg="assets/Hamburger_1.GIF" aria-label="Home" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-100 block py-1 group-hover:opacity-50 hover:!opacity-100">Home</a>
+    <a href="about.html" data-bg="assets/Hamburger_2.GIF" aria-label="About" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-150 block py-1 group-hover:opacity-50 hover:!opacity-100">About</a>
+    <a href="services.html" data-bg="assets/Hamburger_3.GIF" aria-label="Services" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-200 block py-1 group-hover:opacity-50 hover:!opacity-100">Services</a>
+    <a href="wraps.html" data-bg="assets/Hamburger_4.GIF" aria-label="Wraps" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-250 block py-1 group-hover:opacity-50 hover:!opacity-100">Wraps</a>
+    <a href="ppf.html" data-bg="assets/Hamburger_5.GIF" aria-label="PPF" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-300 block py-1 group-hover:opacity-50 hover:!opacity-100">PPF</a>
+    <a href="quote.html" data-bg="assets/Hamburger_6.GIF" aria-label="Quote" class="mobile-link text-3xl md:text-5xl font-black uppercase italic tracking-wider text-white hover:text-white transition-all duration-500 opacity-0 translate-y-8 delay-350 block py-1 group-hover:opacity-50 hover:!opacity-100">Quote</a>
     
     <div class="mt-6 flex flex-col items-center gap-4 opacity-0 translate-y-8 transition-all duration-500 delay-[400ms] contact-info">
       <a href="tel:2102014999" class="text-sm font-bold uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">(210) 201-4999</a>
       <div class="flex gap-6">
-        <a href="https://www.instagram.com/elevated.autowraps?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-purple-500 transition-colors"><i class="fa-brands fa-instagram text-2xl"></i></a>
-        <a href="https://www.facebook.com/profile.php?id=61568499445264" target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-purple-500 transition-colors"><i class="fa-brands fa-facebook text-2xl"></i></a>
-        <a href="https://www.tiktok.com/@elevatedautowraps?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-purple-500 transition-colors"><i class="fa-brands fa-tiktok text-2xl"></i></a>
+        <a href="https://www.instagram.com/elevated.autowraps?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-purple-500 transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram text-2xl" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/profile.php?id=61568499445264" target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-purple-500 transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook text-2xl" aria-hidden="true"></i></a>
+        <a href="https://www.tiktok.com/@elevatedautowraps?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-purple-500 transition-colors" aria-label="TikTok"><i class="fa-brands fa-tiktok text-2xl" aria-hidden="true"></i></a>
       </div>
     </div>
   </div>
