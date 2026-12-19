@@ -16,6 +16,7 @@ const PAGES = [
 
 const COPY_FILES = [
   "navbar.js",
+  "unicorn.js",
   "dark-mode.js",
   "dark-mode.css",
   "robots.txt",

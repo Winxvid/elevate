@@ -42,6 +42,7 @@ if (!distMode) {
     "navbar.html",
     "footer.html",
     "navbar.js",
+    "unicorn.js",
     "robots.txt",
     "sitemap.xml",
     "favicon.ico",
@@ -113,6 +114,10 @@ for (const page of PAGES) {
   if (html.includes("PPFPage")) fail(`${page} still references PPFPage`);
   if (/src=["']\s*["']/.test(html)) fail(`${page} still has an empty-src image`);
 
+  if (!html.includes('src="unicorn.js"')) {
+    fail(`${page} does not load unicorn.js`);
+  }
+
   if (distMode) {
     if (html.includes('id="navbar-container"></div>') || html.includes('id="navbar-container" class="reveal-on-scroll"></div>')) {
       fail(`dist/${page} still has an empty navbar placeholder`);
@@ -140,6 +145,7 @@ if (quote) {
 
 if (!distMode) {
   checkJs(join(root, "navbar.js"));
+  checkJs(join(root, "unicorn.js"));
   checkJs(join(root, "dark-mode.js"));
   checkJs(join(root, "scripts/build.mjs"));
   checkJs(join(root, "scripts/lint.mjs"));

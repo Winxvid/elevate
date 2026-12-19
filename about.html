@@ -233,20 +233,6 @@
              <!-- Screen Reader Text -->
              <h1 class="sr-only">OUR STORY</h1>
           </div>
-          <!-- Unicorn Studio Script -->
-          <script type="text/javascript">
-            !function(){
-              var u=window.UnicornStudio;
-              if(u&&u.init){
-                u.init();
-              }else{
-                var i=document.createElement("script");
-                i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.0.5/dist/unicornStudio.umd.js";
-                i.onload=function(){UnicornStudio.init()};
-                (document.head||document.body).appendChild(i);
-              }
-            }();
-          </script>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 items-start mb-20 md:mb-32">
             <div class="lg:col-span-7 space-y-8 md:space-y-12 text-zinc-800 text-base md:text-xl font-light leading-relaxed italic">
               <div class="space-y-6 md:space-y-8" style="opacity: 1;">
@@ -694,31 +680,7 @@
 
   <div id="footer-container"></div>
 
-  <script>
-    // UnicornStudio initialization
-    (function(){
-      var u = window.UnicornStudio;
-      if(u && u.init){
-        if(document.readyState === "loading"){
-          document.addEventListener("DOMContentLoaded", function(){u.init()});
-        }else{
-          u.init();
-        }
-      }else{
-        window.UnicornStudio = {isInitialized:!1};
-        var i = document.createElement("script");
-        i.src = "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.0.5/dist/unicornStudio.umd.js";
-        i.onload = function(){
-          if(document.readyState === "loading"){
-            document.addEventListener("DOMContentLoaded", function(){UnicornStudio.init()});
-          }else{
-            UnicornStudio.init();
-          }
-        };
-        (document.head||document.body).appendChild(i);
-      }
-    })();
-  </script>
+  <script src="unicorn.js"></script>
   <script src="navbar.js"></script>
   <script>
       // GSAP letter-by-letter reveal for about page
