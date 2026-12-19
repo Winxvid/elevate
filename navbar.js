@@ -42,7 +42,7 @@ function initMobileMenu() {
     const menuBg = document.getElementById('menu-bg');
     let isOpen = false;
 
-    const linkContainer = menu.querySelector('.flex-col.gap-6');
+    const linkContainer = menu.querySelector('.menu-links') || menu.querySelector('.relative.z-10');
     if (linkContainer) linkContainer.classList.add('group');
 
     function setMenuState(open) {
@@ -84,7 +84,7 @@ function initMobileMenu() {
 
           const bottomVal = document.createElement('span');
           bottomVal.textContent = char === ' ' ? '\u00A0' : char;
-          bottomVal.className = 'block text-purple-500';
+          bottomVal.className = 'block roll-letter-accent';
           bottomVal.setAttribute('aria-hidden', 'true');
 
           inner.appendChild(topVal);

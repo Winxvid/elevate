@@ -50,13 +50,9 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #08070b;
-            background-image: 
-                radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.2) 0%, transparent 50%),
-                radial-gradient(circle at 50% 100%, rgba(233, 213, 255, 0.15) 0%, transparent 60%),
-                linear-gradient(to bottom, #08070b 0%, #0c0b14 100%);
-            color: #fff;
+            background-color: var(--surface-canvas);
+            background-image: none;
+            color: var(--text-primary);
             margin: 0;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
@@ -94,80 +90,6 @@
             background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .btn-solid { 
-            position: relative;
-            background: transparent;
-            color: #a855f7; 
-            padding: 18px 45px; /* Slightly larger */
-            font-weight: 800; 
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none !important;
-            cursor: pointer;
-            border-radius: 9999px;
-            overflow: hidden;
-            /* No Base border to let the gradient shine, or very subtle one */
-            border: 1px solid rgba(168, 85, 247, 0.1);
-            transition: all 0.3s ease;
-            box-shadow: 0 0 10px rgba(168, 85, 247, 0.1);
-            z-index: 1;
-        }
-
-        /* Gradient Border Container - The Spinning Part */
-        .btn-solid::before {
-            content: "";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 400%; /* Massive to ensure coverage during rotation */
-            height: 400%;
-            background: conic-gradient(
-                from 0deg at 50% 50%,
-                transparent 50%,
-                #a855f7 70%,
-                #ffffff 100%
-            );
-            z-index: -2;
-            animation: borderRotate 2s linear infinite; /* Constant speed to prevent stutter */
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        /* Button Inner Background (masks the center) */
-        .btn-solid::after {
-            content: "";
-            position: absolute;
-            inset: 3px; /* Creates a 3px thick border */
-            background: #ffffff;
-            border-radius: 9999px;
-            z-index: -1;
-        }
-
-        /* Hover Effect */
-        .btn-solid:hover::before {
-           opacity: 1; 
-           /* Removed animation reset to fix stutter */
-        }
-
-        .btn-solid:hover {
-            transform: scale(1.05);
-            color: #7e22ce;
-            box-shadow: 0 0 50px rgba(168, 85, 247, 0.7); /* Epic Glow */
-            border-color: transparent;
-        }
-        
-        .btn-solid span {
-            position: relative;
-            z-index: 10;
-        }
-
-        @keyframes borderRotate {
-            from { transform: translate(-50%, -50%) rotate(0deg); }
-            to { transform: translate(-50%, -50%) rotate(360deg); }
         }
 
     /* Epic Ken Burns Effect */
@@ -280,7 +202,7 @@
           filter: grayscale(0);
         }
       </style>
-      <section class="relative h-[80vh] md:h-[90vh] flex items-center justify-center overflow-hidden z-10">
+      <section class="relative h-[80vh] md:h-[90vh] flex items-center justify-center overflow-hidden z-10" data-surface="media">
         <div class="absolute inset-0 z-0">
           <video id="hero-image" class="w-full h-full object-cover" autoplay muted loop playsinline style="opacity: 0;">
             <source src="assets/Wrap_video.mp4" type="video/mp4">
@@ -293,6 +215,7 @@
             <p class="text-white/80 uppercase tracking-[0.3em] md:tracking-[0.5em] text-sm md:text-xl font-semibold drop-shadow-xl">Transform Your Ride.&nbsp; Make a Statement.</p>
           </div>
         </div>
+        <div class="hero-exit-fade absolute bottom-0 left-0 right-0" aria-hidden="true"></div>
       </section>
       <section class="py-24 md:py-48 border-b border-white/5 relative bg-transparent z-10">
         <div class="absolute inset-0 bg-aura-purple opacity-30 pointer-events-none"></div>
@@ -301,7 +224,7 @@
             <div style="opacity: 1; transform: none;">
               <h2 class="porsche-font text-4xl md:text-7xl text-white mb-6 md:mb-10 italic leading-none">Elevated <span class="text-purple-500">Identity.</span></h2>
               <p class="text-zinc-300 text-xl md:text-2xl font-light leading-relaxed italic mb-8 md:mb-10 border-l-2 border-purple-500/20 pl-6 md:pl-8 text-generate-effect">Whether you’re after a sleek color change, bold graphics, or a one-of-a-kind design, our vinyl wraps turn your vision into reality.</p>
-              <p class="text-zinc-500 text-base md:text-lg font-light leading-relaxed italic opacity-80 text-generate-effect">From custom decals to racing stripes to full vehicle liveries, our creative team at Elevated Auto Wraps is passionate about bringing your ideas to life. We utilize premium materials from 3M, Avery Dennison, and Inozetek to provide a finish that rivals factory paint.</p>
+              <p class="text-zinc-300 text-base md:text-lg font-light leading-relaxed italic text-generate-effect">From custom decals to racing stripes to full vehicle liveries, our creative team at Elevated Auto Wraps is passionate about bringing your ideas to life. We utilize premium materials from 3M, Avery Dennison, and Inozetek to provide a finish that rivals factory paint.</p>
             </div>
             <div class="flex flex-col gap-8" style="opacity: 1; transform: none;">
               <!-- Video Feature -->
@@ -346,7 +269,7 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
             <!-- Custom Decals 3D Card -->
             <div class="three-d-container w-full h-[500px] relative group/card">
-              <div class="three-d-card absolute w-full h-full rounded-[2rem] bg-zinc-900 border border-white/10 p-4 shadow-xl">
+              <div class="three-d-card absolute w-full h-full rounded-[2rem] bg-zinc-900 border border-white/10 p-4 shadow-xl" data-surface="media">
                  <div class="three-d-item w-full h-full relative rounded-[1.5rem] overflow-hidden" data-translate-z="50">
                    <div class="absolute inset-0 bg-black/40 z-10"></div>
                    <img alt="Custom Decals" class="w-full h-full object-cover grayscale-[0.4] group-hover/card:grayscale-0 transition-all duration-500 ken-burns" src="https://images.squarespace-cdn.com/content/v1/67053ead069230112a5e9280/1754853196638-KVU76ZB1SZWYRA038TX5/unsplash-image-f_SDCASisgs.jpg">
@@ -362,7 +285,7 @@
 
             <!-- Vehicle Accents 3D Card -->
             <div class="three-d-container w-full h-[500px] relative group/card">
-              <div class="three-d-card absolute w-full h-full rounded-[2rem] bg-zinc-900 border border-white/10 p-4 shadow-xl">
+              <div class="three-d-card absolute w-full h-full rounded-[2rem] bg-zinc-900 border border-white/10 p-4 shadow-xl" data-surface="media">
                  <div class="three-d-item w-full h-full relative rounded-[1.5rem] overflow-hidden" data-translate-z="50">
                    <div class="absolute inset-0 bg-black/40 z-10"></div>
                    <img alt="Vehicle Accents" class="w-full h-full object-cover grayscale-[0.4] group-hover/card:grayscale-0 transition-all duration-500 ken-burns" src="https://images.squarespace-cdn.com/content/v1/67053ead069230112a5e9280/1754853093004-4BK732F7ATDF18IR26VK/unsplash-image-FOypaOT2IIw.jpg">
@@ -378,7 +301,7 @@
 
             <!-- Livery Design 3D Card -->
             <div class="three-d-container w-full h-[500px] relative group/card">
-              <div class="three-d-card absolute w-full h-full rounded-[2rem] bg-zinc-900 border border-white/10 p-4 shadow-xl">
+              <div class="three-d-card absolute w-full h-full rounded-[2rem] bg-zinc-900 border border-white/10 p-4 shadow-xl" data-surface="media">
                  <div class="three-d-item w-full h-full relative rounded-[1.5rem] overflow-hidden" data-translate-z="50">
                    <div class="absolute inset-0 bg-black/40 z-10"></div>
                    <img alt="Livery Design" class="w-full h-full object-cover grayscale-[0.4] group-hover/card:grayscale-0 transition-all duration-500 ken-burns" src="https://images.squarespace-cdn.com/content/v1/67053ead069230112a5e9280/1754853141286-4A6T8LW8D7ZEC82VYRIB/unsplash-image-am_5yUa-ieE.jpg">
@@ -477,7 +400,7 @@
           </div>
         </div>
       </section>
-      <section class="py-24 md:py-48 text-center bg-black relative z-10 overflow-hidden">
+      <section class="py-24 md:py-48 text-center bg-black relative z-10 overflow-hidden" data-surface="media">
         <div class="absolute inset-0 z-0">
           <img src="assets/Vinyl_wrap_statement.png" alt="Statement Background" class="w-full h-full object-cover opacity-40 ken-burns">
           <div class="absolute inset-0 bg-black/60"></div>
@@ -489,7 +412,7 @@
             <span class="encrypted-text-part inline-block">statement?</span>
           </h3>
           <div class="max-w-2xl mx-auto mb-12 md:mb-16 px-4">
-            <p class="text-zinc-400 text-sm md:text-xl italic font-light leading-relaxed text-center">
+            <p class="text-zinc-300 text-sm md:text-xl italic font-light leading-relaxed text-center">
               <span class="encrypted-text-part inline">Contact San Antonio's premier</span><br class="md:hidden">
               <span class="encrypted-text-part inline">wrap specialists for a curated</span><br class="md:hidden">
               <span class="encrypted-text-part inline">color consultation.</span>
@@ -629,27 +552,28 @@
            // If it's a word, animate it
            // Use idx for delay but filter out spaces for "count" to be accurate if desired, 
            // or just simple idx
-           return `<span class="inline-block opacity-0 filter blur-[10px] transition-all duration-500" style="transition-delay: ${idx * 0.05}s">${word}</span>`;
+           return `<span class="inline-block transition-all duration-500" style="transition-delay: ${idx * 0.05}s; color: var(--text-muted);">${word}</span>`;
         }).join('');
         
+        const reveal = () => {
+          el.querySelectorAll('span').forEach(span => {
+            span.style.opacity = '1';
+            span.style.filter = 'none';
+            span.style.color = 'inherit';
+          });
+        };
+
         const observer = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
-              const spans = entry.target.querySelectorAll('span.opacity-0');
-              spans.forEach(span => {
-                span.classList.remove('opacity-0');
-                span.classList.remove('blur-[10px]');
-                // Tailwind utility for opacity 1 and blur 0
-                // Or manual style if Tailwind classes aren't purging correctly dynamic
-                span.style.opacity = '1';
-                span.style.filter = 'blur(0px)';
-              });
+              reveal();
               observer.unobserve(entry.target);
             }
           });
         }, { threshold: 0.1 });
         
         observer.observe(el);
+        if (el.getBoundingClientRect().top < window.innerHeight) reveal();
       });
       
       // Auto-wrap text in buttons for the border gradient effect

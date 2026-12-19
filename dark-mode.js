@@ -313,6 +313,7 @@
   function switchTheme() {
     const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
+    document.documentElement.style.colorScheme = next === 'light' ? 'light' : 'dark';
     setStoredTheme(next);
     syncToggleLabel();
   }
@@ -376,7 +377,9 @@
      INIT + BINDING
      ───────────────────────────────────────────────── */
   function init() {
-    document.documentElement.setAttribute('data-theme', getStoredTheme());
+    const theme = getStoredTheme();
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme === 'light' ? 'light' : 'dark';
 
     function onReady() {
       bindToggle();

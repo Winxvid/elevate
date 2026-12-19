@@ -47,13 +47,9 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #08070b;
-            background-image: 
-                radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.2) 0%, transparent 50%),
-                radial-gradient(circle at 50% 100%, rgba(233, 213, 255, 0.15) 0%, transparent 60%),
-                linear-gradient(to bottom, #08070b 0%, #0c0b14 100%);
-            color: #fff;
+            background-color: var(--surface-canvas);
+            background-image: none;
+            color: var(--text-primary);
             margin: 0;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
@@ -94,76 +90,6 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .btn-solid { 
-            position: relative;
-            background: transparent !important;
-            color: #a855f7 !important; 
-            padding: 18px 45px; 
-            font-weight: 800; 
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none !important;
-            cursor: pointer;
-            border-radius: 9999px;
-            overflow: hidden;
-            border: 1px solid rgba(168, 85, 247, 0.1);
-            transition: all 0.3s ease;
-            box-shadow: 0 0 10px rgba(168, 85, 247, 0.1);
-            z-index: 1;
-        }
-
-        .btn-solid::before {
-            content: "";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 400%; 
-            height: 400%;
-            background: conic-gradient(
-                from 0deg at 50% 50%,
-                transparent 50%,
-                #a855f7 70%,
-                #ffffff 100%
-            );
-            z-index: -2;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            will-change: transform;
-        }
-
-        .btn-solid::after {
-            content: "";
-            position: absolute;
-            inset: 3px; 
-            background: #ffffff;
-            border-radius: 9999px;
-            z-index: -1;
-        }
-
-        .btn-solid:hover::before {
-           opacity: 1; 
-           animation: borderRotate 2s linear infinite; 
-        }
-
-        .btn-solid:hover {
-            transform: scale(1.05);
-            color: #7e22ce !important;
-            box-shadow: 0 0 50px rgba(168, 85, 247, 0.7); 
-            border-color: transparent;
-        }
-        
-        .btn-solid span {
-            position: relative;
-            z-index: 10;
-        }
-
-        @keyframes borderRotate {
-            from { transform: translate(-50%, -50%) rotate(0deg); }
-            to { transform: translate(-50%, -50%) rotate(360deg); }
-        }
-
         /* Optimized Ken Burns Effect */
         @keyframes epicZoom {
           0% { transform: scale(1); }
@@ -180,7 +106,7 @@
 <body class="bg-[#08070b] text-white antialiased">
   <div id="navbar-container"></div>
   <main class="min-h-screen">
-    <section class="relative h-[100dvh] w-full flex items-center justify-center overflow-hidden bg-black">
+    <section class="relative h-[100dvh] w-full flex items-center justify-center overflow-hidden bg-black" data-surface="media">
       <div class="absolute inset-0 bg-mesh opacity-40 pointer-events-none"></div>
       <div class="absolute top-0 left-0 w-full h-[600px] md:h-[1000px] bg-gradient-to-b from-white/10 to-transparent pointer-events-none"></div>
       <div class="absolute top-1/4 -left-1/4 w-[600px] md:w-[1200px] h-[600px] md:h-[1200px] bg-purple-500/15 blur-[150px] md:blur-[300px] rounded-full pointer-events-none"></div>
@@ -197,12 +123,12 @@
             .purple-title-glow {
               animation: pulse-purple 1.8s infinite;
             }
-            #ppf-accordion .accordion-toggle:hover .accordion-title { color: #c084fc !important; }
-            [data-theme="light"] #ppf-accordion .accordion-toggle:hover .accordion-title { color: #7c3aed !important; }
+            #ppf-accordion .accordion-toggle:hover .accordion-title { color: var(--accent); }
+            [data-theme="light"] #ppf-accordion .accordion-toggle:hover .accordion-title { color: var(--accent); }
             #ppf-accordion .accordion-item.is-open .accordion-title,
-            #ppf-accordion .accordion-item.is-open .accordion-inner { color: #c084fc !important; }
+            #ppf-accordion .accordion-item.is-open .accordion-inner { color: var(--accent); }
             [data-theme="light"] #ppf-accordion .accordion-item.is-open .accordion-title,
-            [data-theme="light"] #ppf-accordion .accordion-item.is-open .accordion-inner { color: #7c3aed !important; }
+            [data-theme="light"] #ppf-accordion .accordion-item.is-open .accordion-inner { color: var(--accent); }
           </style>
           <h1 class="porsche-font text-[clamp(2rem,10vw,8rem)] text-white mb-8 md:mb-10 leading-[0.95] tracking-tighter italic">PAINT<br><span class="text-purple-400 purple-title-glow">PROTECTION</span> FILM</h1>
           <div class="flex flex-col gap-4 mt-10 md:mt-16 mb-12 md:mb-20 text-white uppercase font-bold tracking-widest">
@@ -214,6 +140,7 @@
           </div>
         </div>
       </div>
+      <div class="hero-exit-fade absolute bottom-0 left-0 right-0" aria-hidden="true"></div>
     </section>
     <div class="pt-32 md:pt-48 pb-20 md:pb-32 bg-black min-h-screen relative overflow-hidden">
       <div class="absolute inset-0 bg-mesh opacity-30 pointer-events-none"></div>
@@ -224,7 +151,7 @@
           <span class="text-purple-500 uppercase tracking-[0.3em] md:tracking-[0.4em] text-[9px] md:text-[10px] font-black mb-4 md:mb-6 block drop-shadow-md" style="opacity: 1; transform: none;">Defend Your Paint. Drive With Confidence.</span>
           <style>
             .defense-title:hover .defense-protection {
-              color: #6d28d9 !important;
+              color: var(--accent);
               transition: color 0.3s cubic-bezier(0.4,0,0.2,1);
             }
             .defense-protection {
@@ -241,28 +168,28 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield w-5 h-5 md:w-6 h-6" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
                   </div>
                   <h4 class="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white mb-2 md:mb-3">Impact <span class="text-purple-400">Resistance</span></h4>
-                  <p class="text-zinc-500 text-xs md:text-sm italic font-light leading-relaxed">Stops rock chips in their tracks.</p>
+                  <p class="text-xs md:text-sm italic font-light leading-relaxed" style="color: var(--text-muted);">Stops rock chips in their tracks.</p>
                 </div>
                 <div class="p-6 md:p-8 bg-zinc-950/50 border border-white/5 rounded-[1.5rem] md:rounded-[2rem] hover:border-purple-500/30 transition-all duration-500 group backdrop-blur-md" style="opacity: 1; transform: none;">
                   <div class="text-purple-500 mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-700">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap w-5 h-5 md:w-6 h-6" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg>
                   </div>
                   <h4 class="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white mb-2 md:mb-3">Self-Healing</h4>
-                  <p class="text-zinc-500 text-xs md:text-sm italic font-light leading-relaxed">Heat makes light scratches vanish.</p>
+                  <p class="text-xs md:text-sm italic font-light leading-relaxed" style="color: var(--text-muted);">Heat makes light scratches vanish.</p>
                 </div>
                 <div class="p-6 md:p-8 bg-zinc-950/50 border border-white/5 rounded-[1.5rem] md:rounded-[2rem] hover:border-purple-500/30 transition-all duration-500 group backdrop-blur-md" style="opacity: 1; transform: none;">
                   <div class="text-purple-500 mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-700">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles w-5 h-5 md:w-6 h-6" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
                   </div>
                   <h4 class="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white mb-2 md:mb-3">Optic <span class="text-purple-400">Clarity</span></h4>
-                  <p class="text-zinc-500 text-xs md:text-sm italic font-light leading-relaxed">Virtually invisible high-gloss finish.</p>
+                  <p class="text-xs md:text-sm italic font-light leading-relaxed" style="color: var(--text-muted);">Virtually invisible high-gloss finish.</p>
                 </div>
                 <div class="p-6 md:p-8 bg-zinc-950/50 border border-white/5 rounded-[1.5rem] md:rounded-[2rem] hover:border-purple-500/30 transition-all duration-500 group backdrop-blur-md" style="opacity: 1; transform: none;">
                   <div class="text-purple-500 mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-700">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box w-5 h-5 md:w-6 h-6" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
                   </div>
                   <h4 class="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white mb-2 md:mb-3">Edge <span class="text-purple-400">Wrap</span></h4>
-                  <p class="text-zinc-500 text-xs md:text-sm italic font-light leading-relaxed">Seamless installs with tucked edges.</p>
+                  <p class="text-xs md:text-sm italic font-light leading-relaxed" style="color: var(--text-muted);">Seamless installs with tucked edges.</p>
                 </div>
               </div>
               
@@ -297,7 +224,7 @@
                 BENEFITS <span class="text-purple-400">OF</span> <br>
                 PPF.
               </h2>
-              <p class="text-zinc-300 text-lg md:text-xl font-normal leading-relaxed max-w-sm">
+              <p class="text-lg md:text-xl font-normal leading-relaxed max-w-sm" style="color: var(--text-secondary);">
                 Everything you need to know about protecting your investment. Our film provides an invisible shield against the elements.
               </p>
             </div>
@@ -471,8 +398,8 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12 rounded-[2.5rem] md:rounded-[4rem] overflow-hidden bg-zinc-950/80 backdrop-blur-xl shadow-2xl">
           <!-- Left: 3D Preview -->
           <div class="flex flex-col items-center justify-center p-8 md:p-16">
-            <span class="px-6 py-3 bg-purple-600 text-white text-xs md:text-sm font-black uppercase tracking-[0.3em] rounded-full shadow-2xl mb-6">The Daily Essential</span>
-            <button class="flex items-center gap-3 px-6 py-3 bg-black/60 border border-white/10 text-zinc-400 text-xs md:text-sm font-bold uppercase tracking-[0.2em] rounded-full mb-8">
+            <span class="badge-accent px-6 py-3 text-xs md:text-sm font-black uppercase tracking-[0.3em] rounded-full shadow-2xl mb-6">The Daily Essential</span>
+            <button class="preview-chip flex items-center gap-3 px-6 py-3 text-xs md:text-sm font-bold uppercase tracking-[0.2em] rounded-full mb-8">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box w-4 h-4"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
               Interactive 3D Preview
             </button>
@@ -501,7 +428,7 @@
             </ul>
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mt-auto pt-6 border-t border-white/10">
               <div>
-                <span class="text-xs text-zinc-600 font-black uppercase tracking-[0.4em] block mb-1">Investment</span>
+                <span class="text-xs font-black uppercase tracking-[0.4em] block mb-1" style="color: var(--text-muted);">Investment</span>
                 <span class="text-2xl font-black text-white italic tracking-tighter">Consultation Required</span>
               </div>
               <a class="btn-solid py-4 md:py-5 px-8 md:px-10 text-xs md:text-base rounded-full uppercase tracking-[0.3em] font-black w-full sm:w-auto text-center" href="quote.html" data-discover="true">Schedule</a>
@@ -537,7 +464,7 @@
             </ul>
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mt-auto pt-6 border-t border-white/10">
               <div>
-                <span class="text-xs text-zinc-600 font-black uppercase tracking-[0.4em] block mb-1">Investment</span>
+                <span class="text-xs font-black uppercase tracking-[0.4em] block mb-1" style="color: var(--text-muted);">Investment</span>
                 <span class="text-2xl font-black text-white italic tracking-tighter">Consultation Required</span>
               </div>
               <a class="btn-solid py-4 md:py-5 px-8 md:px-10 text-xs md:text-base rounded-full uppercase tracking-[0.3em] font-black w-full sm:w-auto text-center" href="quote.html" data-discover="true">Schedule</a>
@@ -545,8 +472,8 @@
           </div>
           <!-- Right: 3D Preview -->
           <div class="flex flex-col items-center justify-center p-8 md:p-16">
-            <span class="px-6 py-3 bg-purple-600 text-white text-xs md:text-sm font-black uppercase tracking-[0.3em] rounded-full shadow-2xl mb-6">Enthusiast Choice</span>
-            <button class="flex items-center gap-3 px-6 py-3 bg-black/60 border border-white/10 text-zinc-400 text-xs md:text-sm font-bold uppercase tracking-[0.2em] rounded-full mb-8">
+            <span class="badge-accent px-6 py-3 text-xs md:text-sm font-black uppercase tracking-[0.3em] rounded-full shadow-2xl mb-6">Enthusiast Choice</span>
+            <button class="preview-chip flex items-center gap-3 px-6 py-3 text-xs md:text-sm font-bold uppercase tracking-[0.2em] rounded-full mb-8">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box w-4 h-4"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
               Interactive 3D Preview
             </button>
@@ -561,8 +488,8 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12 rounded-[2.5rem] md:rounded-[4rem] overflow-hidden bg-zinc-950/80 backdrop-blur-xl shadow-2xl">
           <!-- Left: 3D Preview -->
           <div class="flex flex-col items-center justify-center p-8 md:p-16">
-            <span class="px-6 py-3 bg-purple-600 text-white text-xs md:text-sm font-black uppercase tracking-[0.3em] rounded-full shadow-2xl mb-6">Absolute Immunity</span>
-            <button class="flex items-center gap-3 px-6 py-3 bg-black/60 border border-white/10 text-zinc-400 text-xs md:text-sm font-bold uppercase tracking-[0.2em] rounded-full mb-8">
+            <span class="badge-accent px-6 py-3 text-xs md:text-sm font-black uppercase tracking-[0.3em] rounded-full shadow-2xl mb-6">Absolute Immunity</span>
+            <button class="preview-chip flex items-center gap-3 px-6 py-3 text-xs md:text-sm font-bold uppercase tracking-[0.2em] rounded-full mb-8">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box w-4 h-4"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
               Interactive 3D Preview
             </button>
@@ -591,7 +518,7 @@
             </ul>
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mt-auto pt-6 border-t border-white/10">
               <div>
-                <span class="text-xs text-zinc-600 font-black uppercase tracking-[0.4em] block mb-1">Investment</span>
+                <span class="text-xs font-black uppercase tracking-[0.4em] block mb-1" style="color: var(--text-muted);">Investment</span>
                 <span class="text-2xl font-black text-white italic tracking-tighter">Consultation Required</span>
               </div>
               <a class="btn-solid py-4 md:py-5 px-8 md:px-10 text-xs md:text-base rounded-full uppercase tracking-[0.3em] font-black w-full sm:w-auto text-center" href="quote.html" data-discover="true">Schedule</a>
@@ -600,7 +527,7 @@
         </div>
       </div>
     </section>
-    <section class="text-center py-20 md:py-32 bg-zinc-950/80 backdrop-blur-xl rounded-[2.5rem] md:rounded-[4rem] border border-white/5 relative overflow-hidden group shadow-2xl px-6">
+    <section class="text-center py-20 md:py-32 bg-zinc-950/80 backdrop-blur-xl rounded-[2.5rem] md:rounded-[4rem] border border-white/5 relative overflow-hidden group shadow-2xl px-6" data-surface="media">
       <div class="absolute inset-0 bg-aura-purple opacity-40 pointer-events-none"></div>
       <div class="absolute inset-0 pointer-events-none overflow-hidden">
         <div class="ken-burns w-full h-full bg-cover bg-center opacity-30 scale-110" style="background-image: url('https://images.squarespace-cdn.com/content/v1/67053ead069230112a5e9280/28f3a1f3-e1ef-48c0-8b23-8d90755714c7/IMG_8301.jpg?format=1500w');"></div>
